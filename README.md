@@ -73,6 +73,10 @@ The interface follows Obsidian's language setting and is available in English, C
 - Notes are shown in reading view. Checkboxes in the reel cannot be toggled; use **Open in editor** to edit.
 - Tag counts are read from Obsidian's metadata cache when the reel is built; note files are not read for this.
 
+## Contributing
+
+Related Reel is written and maintained by Matthew alone, and pull requests are not accepted. Bug reports and suggestions are welcome as [issues](https://github.com/matthew-pot/obsidian-related-reel/issues). See [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Development
 
 ```sh
@@ -86,4 +90,6 @@ npm run sync-vault # copy the build into test-vault
 
 ## License
 
-MIT
+Copyright (c) 2026 Matthew. Released under the [MIT License](LICENSE).
+
+The plugin bundles no third-party code. The algorithms it implements are described in the cited papers; no code from them is used.

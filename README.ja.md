@@ -71,3 +71,13 @@
 
 - モバイル版では、ビューの中の横スワイプはサイドバーを開かずに列を送る。ビューの外の操作は変わらない。
 - ノートは読み取り表示で描画する。チェックボックスは切り替えられない。編集するときは「エディタで開く」を使う。
+
+## 不具合の報告と提案
+
+Related Reel は Matthew が一人で開発・保守しており、プルリクエストは受け付けない。不具合の報告と提案は [Issues](https://github.com/matthew-pot/obsidian-related-reel/issues) で受け付ける。詳しくは [CONTRIBUTING.md](CONTRIBUTING.md) を参照。
+
+## ライセンス
+
+Copyright (c) 2026 Matthew. [MIT License](LICENSE) で公開する。
+
+このプラグインは第三者のコードを含まない。実装しているアルゴリズムは引用した論文に基づくが、論文のコードは使っていない。
