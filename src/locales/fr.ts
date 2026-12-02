@@ -48,4 +48,8 @@ export const fr: Strings = {
   setLinkWeightName: "Poids des liens (%)",
   setLinkWeightDesc: "Poids des liens par rapport aux tags dans le calcul de la pertinence. À 50 %, liens et tags comptent autant ; à 100 %, seuls les liens comptent ; à 0 %, seuls les tags.",
   setCutoffDesc: "Ignorer les tags présents sur plus que cette part de vos notes. Les tags présents sur au plus autant de notes que la limite des notes liées sont toujours conservés.",
+  toggleView: "Basculer entre Related Reel et la vue normale",
+  switchToNormal: "Passer à la vue normale",
+  setAutoOpenName: "Ouvrir les notes dans Related Reel",
+  setAutoOpenDesc: "Activé (par défaut), les notes ouvertes depuis l’explorateur de fichiers, la recherche, les liens ou le sélecteur rapide, ainsi que celles ouvertes au démarrage, s’affichent sous forme de série à partir de cette note. Pour revenir à la vue normale dans un onglet, utilisez l’icône de page en haut à droite de la série ou l’icône du ruban. Les notes nouvellement créées s’ouvrent dans la vue normale.",
 };

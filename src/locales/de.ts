@@ -48,4 +48,8 @@ export const de: Strings = {
   setLinkWeightName: "Gewicht der Links (%)",
   setLinkWeightDesc: "Wie stark Links gegenüber Tags in die Relevanz eingehen. Bei 50 % zählen Links und Tags gleich, bei 100 % nur Links, bei 0 % nur Tags.",
   setCutoffDesc: "Tags ignorieren, die auf mehr als diesem Anteil deiner Notizen stehen. Tags auf höchstens so vielen Notizen wie das Limit verwandter Notizen bleiben immer erhalten.",
+  toggleView: "Zwischen Related Reel und normaler Ansicht wechseln",
+  switchToNormal: "Zur normalen Ansicht wechseln",
+  setAutoOpenName: "Notizen in Related Reel öffnen",
+  setAutoOpenDesc: "Wenn aktiviert (Standard), werden Notizen, die du über den Dateiexplorer, die Suche, Links oder den Schnellwechsler öffnest, sowie beim Start geöffnete Notizen als Reihe ab dieser Notiz angezeigt. Mit dem Seitensymbol oben rechts in der Reihe oder dem Symbol in der Seitenleiste wechselt ein Tab zurück zur normalen Ansicht. Neu erstellte Notizen öffnen sich in der normalen Ansicht.",
 };

@@ -48,4 +48,8 @@ export const tr: Strings = {
   setLinkWeightName: "Bağlantı ağırlığı (%)",
   setLinkWeightDesc: "İlgi düzeyi ölçülürken bağlantıların etiketlere göre ne kadar sayılacağı. %50'de eşit, %100'de yalnızca bağlantılar, %0'da yalnızca etiketler sayılır.",
   setCutoffDesc: "Notlarınızın bu oranından fazlasında kullanılan etiketleri yok say. İlgili not sınırından fazla notta kullanılmayan etiketler her zaman korunur.",
+  toggleView: "Related Reel ile normal görünüm arasında geçiş yap",
+  switchToNormal: "Normal görünüme geç",
+  setAutoOpenName: "Notları Related Reel'de aç",
+  setAutoOpenDesc: "Açıkken (varsayılan), dosya gezgini, arama, bağlantılar veya hızlı geçiş ile açtığınız notlar ve başlangıçta açık olan notlar, o nottan başlayan bir dizi olarak gösterilir. Bir sekmeyi normal görünüme döndürmek için dizinin sağ üstündeki sayfa simgesini veya şerit simgesini kullanın. Yeni oluşturulan notlar normal görünümde açılır.",
 };

@@ -48,4 +48,8 @@ export const zhTW: Strings = {
   setLinkWeightName: "連結比重（%）",
   setLinkWeightDesc: "計算相關度時連結相對於標籤的比重。50% 時兩者同等，100% 時只用連結，0% 時只用標籤。",
   setCutoffDesc: "忽略用於超過此比例筆記的標籤。所附筆記數不超過相關筆記上限的標籤一律保留。",
+  toggleView: "在 Related Reel 與一般檢視之間切換",
+  switchToNormal: "切換到一般檢視",
+  setAutoOpenName: "以 Related Reel 開啟筆記",
+  setAutoOpenDesc: "開啟（預設）時，從檔案列表、搜尋、連結或快速切換開啟的筆記，以及啟動時開啟的筆記，都會以該筆記為起點顯示為序列。要讓分頁回到一般檢視，請使用序列右上角的頁面圖示或功能區圖示。新建立的筆記以一般檢視開啟。",
 };

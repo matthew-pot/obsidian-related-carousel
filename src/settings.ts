@@ -38,7 +38,7 @@ export class ReelSettingTab extends PluginSettingTab {
       await this.plugin.saveSettings();
       if (rebuild) this.plugin.scheduleRebuild();
     };
-    const toggle = (key: "gestures" | "embedsAsLinks" | "expandNestedTags", rebuild: boolean) => (setting: Setting) => {
+    const toggle = (key: "autoOpen" | "gestures" | "embedsAsLinks" | "expandNestedTags", rebuild: boolean) => (setting: Setting) => {
       setting.addToggle((tg) => tg.setValue(s[key]).onChange(async (v) => {
         s[key] = v;
         await save(rebuild);
@@ -51,6 +51,17 @@ export class ReelSettingTab extends PluginSettingTab {
       }));
     };
     return [
+      {
+        name: t("setAutoOpenName"),
+        desc: t("setAutoOpenDesc"),
+        build: (setting) => {
+          setting.addToggle((tg) => tg.setValue(s.autoOpen).onChange(async (v) => {
+            s.autoOpen = v;
+            await save(false);
+            if (v) this.plugin.autoOpen.convertAll();
+          }));
+        },
+      },
       { name: t("setGesturesName"), desc: t("setGesturesDesc"), build: toggle("gestures", false) },
       { name: t("setRelatedLimitName"), desc: t("setRelatedLimitDesc"), build: slider("relatedLimit", 5, 100, 5) },
       { name: t("setLinkWeightName"), desc: t("setLinkWeightDesc"), build: slider("linkWeightPercent", 0, 100, 5) },

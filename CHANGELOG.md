@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0
+
+- Notes open in Related Reel by default: notes opened from the file explorer, search, links or the quick switcher, and notes open at startup, show as a reel starting from that note, in the same tab.
+- Turn a tab back to the normal view with the page icon at the top right of the reel, or with the ribbon icon. The ribbon icon and the new command **Toggle Related Reel and normal view** switch the current tab either way.
+- Newly created notes, and links to a block or a search match, open in the normal view.
+- New setting **Open notes in Related Reel** (on by default).
+
 ## 0.1.1
 
 - Update the plugin description to match how the reel is built: related notes ranked over one network of links and tags, and hub notes on the other side.

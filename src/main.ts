@@ -1,10 +1,12 @@
-import { Notice, Plugin, TFile, debounce, type WorkspaceLeaf } from "obsidian";
+import { MarkdownView, Notice, Plugin, TFile, debounce, type WorkspaceLeaf } from "obsidian";
+import { AutoOpen } from "./autoopen";
 import { t } from "./i18n";
 import { DEFAULT_SETTINGS, ReelSettingTab, mergeSettings, type ReelSettings } from "./settings";
 import { ICON, ReelView, VIEW_TYPE } from "./view";
 
 export default class RelatedReel extends Plugin {
   override settings: ReelSettings = { ...DEFAULT_SETTINGS };
+  autoOpen = new AutoOpen(this);
 
   /** Rebuilds open reels after a settings change, once the slider has stopped moving. */
   scheduleRebuild = debounce(() => {
@@ -17,7 +19,18 @@ export default class RelatedReel extends Plugin {
     this.registerHoverLinkSource(VIEW_TYPE, { display: "Related Reel", defaultMod: true });
     this.addSettingTab(new ReelSettingTab(this.app, this));
 
-    this.addRibbonIcon(ICON, t("cmdOpen"), () => this.openFromActive());
+    this.autoOpen.load();
+    this.addRibbonIcon(ICON, t("toggleView"), () => void this.toggleCurrent());
+    this.addCommand({
+      id: "toggle",
+      name: t("toggleView"),
+      icon: ICON,
+      checkCallback: (checking) => {
+        const ok = !!this.app.workspace.getActiveViewOfType(ReelView) || !!this.app.workspace.getActiveViewOfType(MarkdownView)?.file;
+        if (ok && !checking) void this.toggleCurrent();
+        return ok;
+      },
+    });
 
     this.addCommand({
       id: "open-from-current",
@@ -64,19 +77,29 @@ export default class RelatedReel extends Plugin {
     }));
   }
 
-  private views(): ReelView[] {
+  views(): ReelView[] {
     return this.app.workspace.getLeavesOfType(VIEW_TYPE)
       .map((leaf: WorkspaceLeaf) => leaf.view)
       .filter((v): v is ReelView => v instanceof ReelView);
   }
 
-  private openFromActive(): void {
-    const file = this.app.workspace.getActiveFile();
-    if (!file || file.extension !== "md") {
-      new Notice(t("noticeOpenNoteFirst"));
+  override onunload(): void {
+    this.autoOpen.unload();
+  }
+
+  /** Switches the current tab between Related Reel and the normal view. */
+  async toggleCurrent(): Promise<void> {
+    const reel = this.app.workspace.getActiveViewOfType(ReelView);
+    if (reel) {
+      await this.autoOpen.switchToNormal(reel);
       return;
     }
-    void this.openReel(file);
+    const md = this.app.workspace.getActiveViewOfType(MarkdownView);
+    if (md?.file && md.file.extension === "md") {
+      await this.autoOpen.switchToReel(md.leaf, md.file);
+      return;
+    }
+    new Notice(t("noticeOpenNoteFirst"));
   }
 
   /** Opens a reel starting from `file` in a new tab. */

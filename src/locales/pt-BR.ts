@@ -48,4 +48,8 @@ export const ptBR: Strings = {
   setLinkWeightName: "Peso dos links (%)",
   setLinkWeightDesc: "Quanto os links contam em relação às tags ao medir a relevância. Em 50%, contam igualmente; em 100%, só os links; em 0%, só as tags.",
   setCutoffDesc: "Ignorar tags usadas em mais do que esta proporção das suas notas. Tags usadas em no máximo tantas notas quanto o limite de notas relacionadas são sempre mantidas.",
+  toggleView: "Alternar entre Related Reel e a visualização normal",
+  switchToNormal: "Mudar para a visualização normal",
+  setAutoOpenName: "Abrir notas no Related Reel",
+  setAutoOpenDesc: "Ativado (padrão), as notas abertas pelo explorador de arquivos, pela busca, por links ou pelo alternador rápido, e as abertas ao iniciar, são mostradas como uma sequência a partir dessa nota. Para voltar à visualização normal em uma aba, use o ícone de página no canto superior direito da sequência ou o ícone da faixa lateral. Notas recém-criadas abrem na visualização normal.",
 };

@@ -17,9 +17,17 @@ Read the notes related to one note, one at a time. Related Reel opens a dedicate
 
 Tags are case-insensitive and include both inline tags and the `tags` property. A note tagged `#travel/hakone` also counts as tagged `#travel`.
 
+## How it behaves by default
+
+Notes you open from the file explorer, search, links or the quick switcher, and notes open at startup, show as a reel starting from that note, in the same tab.
+
+To turn a tab back to the normal view, select the page icon at the top right of the reel, or the ribbon icon. The tab stays normal while it shows that note; opening another note in it shows a reel again. Selecting the ribbon icon in a normal tab switches it to a reel.
+
+Newly created notes, and links to a block or a search match, open in the normal view. To open notes in the normal view by default, turn off **Open notes in Related Reel** in the plugin settings; you can still open a reel with the command or the file menu.
+
 ## Usage
 
-Open a note and run **Open Related Reel from current note**, select the ribbon icon, or right-click a note and choose **Open Related Reel from this note**. The reel opens in a new tab.
+You can also run **Open Related Reel from current note**, or right-click a note and choose **Open Related Reel from this note**, to open a reel in a new tab.
 
 | Action | Result |
 | --- | --- |
@@ -40,6 +48,7 @@ The slider shows the hub section (purple), the starting note (◆) and the relat
 
 None of the commands have default hotkeys.
 
+- **Toggle Related Reel and normal view**
 - **Open Related Reel from current note**
 - **Go to next note** / **Go to previous note**
 - **Rebuild the reel**
@@ -49,6 +58,7 @@ None of the commands have default hotkeys.
 
 | Setting | Default | Description |
 | --- | --- | --- |
+| Open notes in Related Reel | On | Show notes you open as a reel starting from them |
 | Swipe gestures | On | Accept sideways swipes inside the Related Reel view |
 | Related notes limit | 30 | The most notes listed right of the starting note |
 | Link weight | 50% | How much links count against tags in relevance; 100% uses only links, 0% only tags |
@@ -69,6 +79,7 @@ The interface follows Obsidian's language setting and is available in English, C
 
 ## Limitations
 
+- A reel tab is not a normal note tab, so sidebar features that follow the open note, such as the outline and backlinks, do not follow it while a reel is shown.
 - On mobile, a sideways swipe inside the reel moves the reel instead of opening a sidebar. Swipes outside the reel are unchanged.
 - Notes are shown in reading view. Checkboxes in the reel cannot be toggled; use **Open in editor** to edit.
 - Tag counts are read from Obsidian's metadata cache when the reel is built; note files are not read for this.

@@ -1,6 +1,8 @@
 /** Settings data and defaults, with no Obsidian imports so tests can load them. */
 
 export interface ReelSettings {
+  /** Open notes in Related Reel by default */
+  autoOpen: boolean;
   /** Accept horizontal swipes inside the Related Reel view */
   gestures: boolean;
   /** Maximum number of related notes right of the starting note; also the tag cutoff exemption threshold */
@@ -18,6 +20,7 @@ export interface ReelSettings {
 }
 
 export const DEFAULT_SETTINGS: ReelSettings = {
+  autoOpen: true,
   gestures: true,
   relatedLimit: 30,
   linkWeightPercent: 50,

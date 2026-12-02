@@ -48,4 +48,8 @@ export const id: Strings = {
   setLinkWeightName: "Bobot tautan (%)",
   setLinkWeightDesc: "Seberapa besar tautan dihitung dibanding tag saat mengukur relevansi. Pada 50%, tautan dan tag setara; pada 100%, hanya tautan; pada 0%, hanya tag.",
   setCutoffDesc: "Abaikan tag yang dipakai di lebih dari proporsi catatan ini. Tag yang dipakai di tidak lebih banyak catatan daripada batas catatan terkait selalu dipertahankan.",
+  toggleView: "Beralih antara Related Reel dan tampilan biasa",
+  switchToNormal: "Beralih ke tampilan biasa",
+  setAutoOpenName: "Buka catatan di Related Reel",
+  setAutoOpenDesc: "Jika aktif (bawaan), catatan yang Anda buka dari penjelajah berkas, pencarian, tautan, atau pengalih cepat, serta catatan yang terbuka saat mulai, ditampilkan sebagai urutan yang dimulai dari catatan itu. Untuk kembali ke tampilan biasa, gunakan ikon halaman di kanan atas urutan atau ikon pita. Catatan yang baru dibuat dibuka dalam tampilan biasa.",
 };

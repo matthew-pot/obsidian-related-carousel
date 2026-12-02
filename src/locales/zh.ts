@@ -48,4 +48,8 @@ export const zh: Strings = {
   setLinkWeightName: "链接权重（%）",
   setLinkWeightDesc: "计算相关度时链接相对于标签的权重。50% 时两者同等，100% 时只用链接，0% 时只用标签。",
   setCutoffDesc: "忽略用于超过此比例笔记的标签。所带笔记数不超过相关笔记上限的标签始终保留。",
+  toggleView: "在 Related Reel 和普通视图之间切换",
+  switchToNormal: "切换到普通视图",
+  setAutoOpenName: "用 Related Reel 打开笔记",
+  setAutoOpenDesc: "开启（默认）时，从文件列表、搜索、链接或快速切换打开的笔记，以及启动时打开的笔记，都会以该笔记为起点显示为序列。要让标签页回到普通视图，请使用序列右上角的页面图标或功能区图标。新建的笔记以普通视图打开。",
 };

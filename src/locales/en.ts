@@ -47,6 +47,10 @@ export const en = {
   setLinkWeightName: "Link weight (%)",
   setLinkWeightDesc: "How much links count against tags when measuring relevance. At 50%, links and tags count equally; at 100%, only links count; at 0%, only tags.",
   setCutoffDesc: "Ignore tags used on more than this share of your notes. Tags used on no more notes than the related notes limit are always kept.",
+  toggleView: "Toggle Related Reel and normal view",
+  switchToNormal: "Switch to normal view",
+  setAutoOpenName: "Open notes in Related Reel",
+  setAutoOpenDesc: "When on (default), notes you open from the file explorer, search, links or the quick switcher, and notes open at startup, show as a reel starting from that note. Turn a tab back to the normal view with the page icon at the top right of the reel, or with the ribbon icon. Newly created notes open in the normal view.",
 };
 
 export type Strings = typeof en;

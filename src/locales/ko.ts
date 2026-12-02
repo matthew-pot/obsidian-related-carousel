@@ -48,4 +48,8 @@ export const ko: Strings = {
   setLinkWeightName: "링크 비중 (%)",
   setLinkWeightDesc: "관련도를 계산할 때 태그에 비해 링크를 얼마나 중시할지. 50%면 링크와 태그를 같게, 100%면 링크만, 0%면 태그만 사용합니다.",
   setCutoffDesc: "이 비율보다 많은 노트에 붙은 태그는 무시합니다. 붙은 노트 수가 관련 노트 상한 이하인 태그는 항상 유지합니다.",
+  toggleView: "Related Reel과 일반 보기 전환",
+  switchToNormal: "일반 보기로 전환",
+  setAutoOpenName: "노트를 Related Reel로 열기",
+  setAutoOpenDesc: "켜면(기본값) 파일 탐색기, 검색, 링크, 빠른 전환기에서 연 노트와 시작할 때 열려 있는 노트를 그 노트를 시작점으로 한 목록으로 표시합니다. 일반 보기로 돌아가려면 목록 오른쪽 위의 페이지 아이콘이나 리본 아이콘을 사용하세요. 새로 만든 노트는 일반 보기로 열립니다.",
 };

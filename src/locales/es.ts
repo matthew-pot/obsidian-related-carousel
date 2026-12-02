@@ -48,4 +48,8 @@ export const es: Strings = {
   setLinkWeightName: "Peso de los enlaces (%)",
   setLinkWeightDesc: "Cuánto cuentan los enlaces frente a las etiquetas al medir la relevancia. Con 50 % cuentan igual; con 100 % solo los enlaces; con 0 % solo las etiquetas.",
   setCutoffDesc: "Ignorar las etiquetas usadas en más de esta proporción de tus notas. Las etiquetas usadas en no más notas que el límite de notas relacionadas siempre se conservan.",
+  toggleView: "Alternar entre Related Reel y la vista normal",
+  switchToNormal: "Cambiar a la vista normal",
+  setAutoOpenName: "Abrir las notas en Related Reel",
+  setAutoOpenDesc: "Si está activado (predeterminado), las notas que abres desde el explorador de archivos, la búsqueda, los enlaces o el selector rápido, y las abiertas al iniciar, se muestran como una secuencia a partir de esa nota. Para volver a la vista normal en una pestaña, usa el icono de página arriba a la derecha de la secuencia o el icono de la barra lateral. Las notas recién creadas se abren en la vista normal.",
 };

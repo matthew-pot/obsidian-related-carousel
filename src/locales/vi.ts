@@ -48,4 +48,8 @@ export const vi: Strings = {
   setLinkWeightName: "Trọng số liên kết (%)",
   setLinkWeightDesc: "Mức độ coi trọng liên kết so với thẻ khi đo độ liên quan. Ở 50%, liên kết và thẻ ngang nhau; ở 100%, chỉ dùng liên kết; ở 0%, chỉ dùng thẻ.",
   setCutoffDesc: "Bỏ qua các thẻ được dùng trên nhiều hơn tỉ lệ này trong số ghi chú của bạn. Các thẻ được dùng trên không quá số ghi chú bằng giới hạn ghi chú liên quan luôn được giữ lại.",
+  toggleView: "Chuyển giữa Related Reel và chế độ xem thường",
+  switchToNormal: "Chuyển sang chế độ xem thường",
+  setAutoOpenName: "Mở ghi chú trong Related Reel",
+  setAutoOpenDesc: "Khi bật (mặc định), các ghi chú bạn mở từ trình duyệt tệp, tìm kiếm, liên kết hoặc trình chuyển nhanh, và các ghi chú đang mở khi khởi động, được hiển thị dưới dạng dãy bắt đầu từ ghi chú đó. Để đưa một thẻ về chế độ xem thường, dùng biểu tượng trang ở góc trên bên phải của dãy hoặc biểu tượng trên thanh bên. Ghi chú mới tạo mở ở chế độ xem thường.",
 };

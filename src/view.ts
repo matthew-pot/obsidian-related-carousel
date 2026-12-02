@@ -163,6 +163,7 @@ export class ReelView extends ItemView {
   }
 
   override async onOpen(): Promise<void> {
+    this.addAction("file-text", t("switchToNormal"), () => void this.plugin.autoOpen.switchToNormal(this));
     const root = this.contentEl;
     root.empty();
     root.addClass("rr-view");
@@ -308,7 +309,7 @@ export class ReelView extends ItemView {
   async openCurrentInEditor(): Promise<void> {
     const entry = this.entries[this.index];
     const file = entry ? this.app.vault.getAbstractFileByPath(entry.path) : null;
-    if (file instanceof TFile) await this.app.workspace.getLeaf("tab").openFile(file);
+    if (file instanceof TFile) await this.plugin.autoOpen.openNormal(this.app.workspace.getLeaf("tab"), file);
   }
 
   private refreshUI(): void {

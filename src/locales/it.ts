@@ -48,4 +48,8 @@ export const it: Strings = {
   setLinkWeightName: "Peso dei link (%)",
   setLinkWeightDesc: "Quanto contano i link rispetto ai tag nel calcolo della rilevanza. Al 50% contano allo stesso modo; al 100% solo i link; allo 0% solo i tag.",
   setCutoffDesc: "Ignora i tag usati in più di questa quota delle tue note. I tag usati in non più note del limite delle note correlate vengono sempre mantenuti.",
+  toggleView: "Passa tra Related Reel e la vista normale",
+  switchToNormal: "Passa alla vista normale",
+  setAutoOpenName: "Apri le note in Related Reel",
+  setAutoOpenDesc: "Se attivo (predefinito), le note aperte dall’esplora file, dalla ricerca, dai link o dal selettore rapido, e quelle aperte all’avvio, vengono mostrate come sequenza a partire da quella nota. Per tornare alla vista normale in una scheda, usa l’icona della pagina in alto a destra della sequenza o l’icona della barra laterale. Le note appena create si aprono nella vista normale.",
 };
