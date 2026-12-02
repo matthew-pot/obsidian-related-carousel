@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1
+
+- Update the plugin description to match how the reel is built: related notes ranked over one network of links and tags, and hub notes on the other side.
+- State the copyright holder (Matthew) and the MIT License in the built main.js and the READMEs, and add a contribution policy.
+
 ## 0.1.0
 
 First version.
