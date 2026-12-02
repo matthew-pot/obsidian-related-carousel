@@ -1,0 +1,46 @@
+/** Settings data and defaults, with no Obsidian imports so tests can load them. */
+
+export interface ReelSettings {
+  /** Accept horizontal swipes inside the Related Reel view */
+  gestures: boolean;
+  /** Maximum number of related notes right of the starting note; also the tag cutoff exemption threshold */
+  relatedLimit: number;
+  /** β: share of each step of the relevance walk taken along links rather than tags, in percent */
+  linkWeightPercent: number;
+  /** Tag cutoff, in percent of the vault's Markdown notes */
+  cutoffPercent: number;
+  /** Count embeds of Markdown notes as links */
+  embedsAsLinks: boolean;
+  /** A note tagged a/b also counts as tagged a */
+  expandNestedTags: boolean;
+  /** Maximum number of hubs shown left of the starting note; 0 turns the hub section off */
+  hubLimit: number;
+}
+
+export const DEFAULT_SETTINGS: ReelSettings = {
+  gestures: true,
+  relatedLimit: 30,
+  linkWeightPercent: 50,
+  cutoffPercent: 10,
+  embedsAsLinks: true,
+  expandNestedTags: true,
+  hubLimit: 10,
+};
+
+/** Merges saved data over the defaults, keeping only known keys whose type matches. */
+export function mergeSettings(data: unknown): ReelSettings {
+  const out: ReelSettings = { ...DEFAULT_SETTINGS };
+  if (!data || typeof data !== "object") return out;
+  const src = data as Record<string, unknown>;
+  const target = out as unknown as Record<string, unknown>;
+  for (const key of Object.keys(DEFAULT_SETTINGS) as (keyof ReelSettings)[]) {
+    if (typeof src[key] === typeof DEFAULT_SETTINGS[key]) target[key] = src[key];
+  }
+  // Before 0.1.0 was finished, the limit was "tagLimit"
+  if (typeof src.relatedLimit !== "number" && typeof src.tagLimit === "number") out.relatedLimit = src.tagLimit;
+  out.relatedLimit = Math.min(200, Math.max(1, Math.round(out.relatedLimit)));
+  out.linkWeightPercent = Math.min(100, Math.max(0, Math.round(out.linkWeightPercent)));
+  out.cutoffPercent = Math.min(100, Math.max(1, out.cutoffPercent));
+  out.hubLimit = Math.min(50, Math.max(0, Math.round(out.hubLimit)));
+  return out;
+}

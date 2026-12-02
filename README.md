@@ -1,0 +1,89 @@
+# Related Reel
+
+Read the notes related to one note, one at a time. Related Reel opens a dedicated view that starts from the current note. Swipe, or use the slider at the bottom, to move through the notes most related to it: links and tags are combined into one network, and notes are ranked by how relevant they are to the starting note. Go the other way from the starting note to see the hub notes of the link network around it.
+
+## How the reel is built
+
+```
+[hubs 3, 2, 1] ← [starting note] → [related notes 1, 2, 3, …]
+```
+
+- **The starting note stays fixed.** Moving to a note does not make it the new start. The reel goes one way: *Next* moves forward and *Previous* moves back. It does not loop.
+- **Related notes.** To the right of the starting note, most relevant first. Notes and tags form one network: a link joins two notes (in either direction) and a tag joins the notes that carry it. Relevance is computed by a random walk with restart (personalized PageRank) from the starting note: at each step the walker returns to the start with probability 0.3, and otherwise moves along a link or through a tag (half and half by default). A note's relevance is the share of time the walker spends there. Direct links, links of links and shared tags are all measured on the same scale, a note connected in several ways ranks higher, and rare tags count more than common ones because a tag's probability is split among the notes that carry it. A note is shown only when the walk from the starting note reaches it more often than a walk from a random note does (lift > 1), so notes that are popular everywhere do not crowd the list.
+- **Tag cutoff.** Tags on more than 10% of your notes are left out of the network. Tags on 30 notes or fewer are always kept, so a topic tag in a small vault is not lost. Links to missing notes and to files other than notes are ignored.
+- **Hub section.** To the left of the starting note, strongest first. Hubs are found with Kleinberg's HITS algorithm on the link network around the starting note: a note is a good hub when it links to notes that are themselves linked from good hubs, which makes the hub scores the principal eigenvector of AAᵀ (A: the link matrix). A note is shown when it links to at least two notes around the start and carries more than an even share of the hub score (h² > 1/m). Maps of content are the typical hubs.
+- **Each note appears once.** A hub stays in the hub section.
+- **The reel does not change while you read.** It is computed when the view opens. Use **Rebuild the reel** to pick up edits.
+
+Tags are case-insensitive and include both inline tags and the `tags` property. A note tagged `#travel/hakone` also counts as tagged `#travel`.
+
+## Usage
+
+Open a note and run **Open Related Reel from current note**, select the ribbon icon, or right-click a note and choose **Open Related Reel from this note**. The reel opens in a new tab.
+
+| Action | Result |
+| --- | --- |
+| Swipe right to left (the next note comes in from the right) | Next note |
+| Swipe left to right | Previous note |
+| Two-finger trackpad swipe (desktop) | Same as above |
+| `→` / `←` | Next / previous note |
+| Drag the slider, or tap a point on it | Go to that note; the note name shows while dragging |
+| Select the starting note's name in the header | Go back to the starting note |
+| Previous from the starting note | The strongest hub |
+| Select a link in a note | Opens it in a new tab, leaving the reel where it is |
+
+Vertical scrolling works as usual. Wide tables and code blocks scroll sideways first; the reel moves once they reach their edge.
+
+The slider shows the hub section (purple), the starting note (◆) and the related notes, with a count for each. The color of a related note's tick tells why it is related: blue for a direct link, green for shared tags, blue with a green ring for both, gray for an indirect connection. The header shows the relevance (1.00 for the most relevant note) and the same reasons. When there are too many notes to show a tick for each, ticks are thinned; the start, the section boundaries and the current note always keep theirs, and dragging still reaches every note.
+
+### Commands
+
+None of the commands have default hotkeys.
+
+- **Open Related Reel from current note**
+- **Go to next note** / **Go to previous note**
+- **Rebuild the reel**
+- **Open current note in editor**
+
+### Settings
+
+| Setting | Default | Description |
+| --- | --- | --- |
+| Swipe gestures | On | Accept sideways swipes inside the Related Reel view |
+| Related notes limit | 30 | The most notes listed right of the starting note |
+| Link weight | 50% | How much links count against tags in relevance; 100% uses only links, 0% only tags |
+| Tag cutoff | 10% | Ignore tags on more than this share of notes. Tags on no more notes than the related notes limit are always kept |
+| Hub section limit | 10 | The most hubs shown left of the starting note; 0 turns the hub section off |
+| Count embeds as links | On | Treat `![[note]]` as a link |
+| Expand nested tags | On | A note tagged `#a/b` also counts as tagged `#a` |
+
+The defaults for the cutoff and the limit are rough estimates for a typical personal vault (about 2,000 notes, 2–3 tags per note), not measured values.
+
+The interface follows Obsidian's language setting and is available in English, Chinese (Simplified and Traditional), French, German, Indonesian, Italian, Japanese, Korean, Portuguese (Brazil), Russian, Spanish, Turkish, Ukrainian and Vietnamese. Other languages show English. The name "Related Reel" is not translated.
+
+## Installation
+
+1. Download `main.js`, `manifest.json` and `styles.css` from the latest release.
+2. Copy them into `<your vault>/.obsidian/plugins/related-reel/`.
+3. Reload Obsidian and enable **Related Reel** in **Settings → Community plugins**.
+
+## Limitations
+
+- On mobile, a sideways swipe inside the reel moves the reel instead of opening a sidebar. Swipes outside the reel are unchanged.
+- Notes are shown in reading view. Checkboxes in the reel cannot be toggled; use **Open in editor** to edit.
+- Tag counts are read from Obsidian's metadata cache when the reel is built; note files are not read for this.
+
+## Development
+
+```sh
+npm install
+npm run dev        # watch build
+npm run build      # type check and production build
+npm test           # unit tests for the ordering rules
+npm run lint
+npm run sync-vault # copy the build into test-vault
+```
+
+## License
+
+MIT

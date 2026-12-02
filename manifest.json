@@ -1,0 +1,9 @@
+{
+	"id": "related-reel",
+	"name": "Related Reel",
+	"version": "0.1.0",
+	"minAppVersion": "1.8.7",
+	"description": "Swipe through notes related to the current one, one at a time: linked notes first, then notes that share its tags, with rarer tags counting more.",
+	"author": "Matthew",
+	"isDesktopOnly": false
+}
