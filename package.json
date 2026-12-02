@@ -1,6 +1,6 @@
 {
   "name": "related-reel",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Obsidian plugin: swipe through the notes related to one note, ranked over one network of links and tags, with hub notes on the other side.",
   "main": "main.js",
   "private": true,
