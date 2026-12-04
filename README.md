@@ -2,6 +2,8 @@
 
 Read the notes related to one note, one at a time. Related Carousel opens a dedicated view that starts from the current note. Swipe, or use the slider at the bottom, to move through the notes most related to it: links and tags are combined into one network, and notes are ranked by how relevant they are to the starting note. Go the other way from the starting note to see the hub notes of the link network around it.
 
+![Related Carousel demo: opening a note from the file explorer as a carousel, swiping and pressing the arrow key through related notes, dragging the slider, returning to the starting note and swiping back to the hub notes](https://raw.githubusercontent.com/matthew-pot/obsidian-related-carousel/main/docs/demo.gif)
+
 ## How the carousel is built
 
 ```
