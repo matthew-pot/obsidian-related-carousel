@@ -1,14 +1,14 @@
 import type { Strings } from "./en";
 
 export const ru: Strings = {
-  viewTitle: (name: string) => `Related Reel: ${name}`,
-  cmdOpen: "Открыть Related Reel от текущей заметки",
+  viewTitle: (name: string) => `Related Carousel: ${name}`,
+  cmdOpen: "Открыть Related Carousel от текущей заметки",
   cmdNext: "К следующей заметке",
   cmdPrev: "К предыдущей заметке",
   cmdRefresh: "Пересчитать ленту",
   cmdOpenInEditor: "Открыть показанную заметку в редакторе",
-  menuOpen: "Открыть Related Reel от этой заметки",
-  noticeOpenNoteFirst: "Related Reel: сначала откройте заметку.",
+  menuOpen: "Открыть Related Carousel от этой заметки",
+  noticeOpenNoteFirst: "Related Carousel: сначала откройте заметку.",
   loading: "Собираем связанные заметки…",
   originMissing: (path: string) => `Исходная заметка не найдена: ${path}`,
   noteMissing: (path: string) => `Заметка не найдена: ${path}`,
@@ -25,7 +25,7 @@ export const ru: Strings = {
   btnOpen: "Открыть в редакторе",
   sliderLabel: "Позиция в ленте",
   setGesturesName: "Жесты смахивания",
-  setGesturesDesc: "Смахивайте вбок в окне Related Reel, чтобы переходить между заметками. На компьютере работает и смахивание двумя пальцами по трекпаду. Жесты действуют только в окне Related Reel.",
+  setGesturesDesc: "Смахивайте вбок в окне Related Carousel, чтобы переходить между заметками. На компьютере работает и смахивание двумя пальцами по трекпаду. Жесты действуют только в окне Related Carousel.",
   setCutoffName: "Порог тегов (%)",
   setEmbedsName: "Считать встраивания ссылками",
   setEmbedsDesc: "Считать встроенные заметки (![[заметка]]) ссылками.",
@@ -48,8 +48,8 @@ export const ru: Strings = {
   setLinkWeightName: "Вес ссылок (%)",
   setLinkWeightDesc: "Насколько ссылки важнее тегов при расчёте связанности. При 50 % ссылки и теги равноценны, при 100 % учитываются только ссылки, при 0 % — только теги.",
   setCutoffDesc: "Не учитывать теги, которые стоят больше чем на этой доле заметок. Теги, которые стоят не больше чем на стольких заметках, сколько составляет лимит связанных заметок, учитываются всегда.",
-  toggleView: "Переключить Related Reel и обычный вид",
+  toggleView: "Переключить Related Carousel и обычный вид",
   switchToNormal: "Перейти к обычному виду",
-  setAutoOpenName: "Открывать заметки в Related Reel",
+  setAutoOpenName: "Открывать заметки в Related Carousel",
   setAutoOpenDesc: "Если включено (по умолчанию), заметки, открытые из проводника, поиска, по ссылкам или через быстрый переход, а также открытые при запуске, показываются лентой, начиная с этой заметки. Вернуть вкладке обычный вид можно значком страницы в правом верхнем углу ленты или значком на боковой панели. Новые заметки открываются в обычном виде.",
 };

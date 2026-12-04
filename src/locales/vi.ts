@@ -1,14 +1,14 @@
 import type { Strings } from "./en";
 
 export const vi: Strings = {
-  viewTitle: (name: string) => `Related Reel: ${name}`,
-  cmdOpen: "Mở Related Reel từ ghi chú hiện tại",
+  viewTitle: (name: string) => `Related Carousel: ${name}`,
+  cmdOpen: "Mở Related Carousel từ ghi chú hiện tại",
   cmdNext: "Đến ghi chú tiếp theo",
   cmdPrev: "Đến ghi chú trước",
   cmdRefresh: "Tính lại dãy",
   cmdOpenInEditor: "Mở ghi chú đang hiển thị trong trình soạn thảo",
-  menuOpen: "Mở Related Reel từ ghi chú này",
-  noticeOpenNoteFirst: "Related Reel: hãy mở một ghi chú trước.",
+  menuOpen: "Mở Related Carousel từ ghi chú này",
+  noticeOpenNoteFirst: "Related Carousel: hãy mở một ghi chú trước.",
   loading: "Đang thu thập các ghi chú liên quan…",
   originMissing: (path: string) => `Không tìm thấy ghi chú gốc: ${path}`,
   noteMissing: (path: string) => `Không tìm thấy ghi chú: ${path}`,
@@ -25,7 +25,7 @@ export const vi: Strings = {
   btnOpen: "Mở trong trình soạn thảo",
   sliderLabel: "Vị trí trong dãy",
   setGesturesName: "Cử chỉ vuốt",
-  setGesturesDesc: "Vuốt ngang trong chế độ xem Related Reel để chuyển giữa các ghi chú. Trên máy tính, vuốt hai ngón trên bàn di chuột cũng dùng được. Cử chỉ chỉ áp dụng bên trong chế độ xem Related Reel.",
+  setGesturesDesc: "Vuốt ngang trong chế độ xem Related Carousel để chuyển giữa các ghi chú. Trên máy tính, vuốt hai ngón trên bàn di chuột cũng dùng được. Cử chỉ chỉ áp dụng bên trong chế độ xem Related Carousel.",
   setCutoffName: "Ngưỡng loại thẻ (%)",
   setEmbedsName: "Tính nhúng là liên kết",
   setEmbedsDesc: "Xem các ghi chú được nhúng (![[ghi chú]]) là liên kết.",
@@ -48,8 +48,8 @@ export const vi: Strings = {
   setLinkWeightName: "Trọng số liên kết (%)",
   setLinkWeightDesc: "Mức độ coi trọng liên kết so với thẻ khi đo độ liên quan. Ở 50%, liên kết và thẻ ngang nhau; ở 100%, chỉ dùng liên kết; ở 0%, chỉ dùng thẻ.",
   setCutoffDesc: "Bỏ qua các thẻ được dùng trên nhiều hơn tỉ lệ này trong số ghi chú của bạn. Các thẻ được dùng trên không quá số ghi chú bằng giới hạn ghi chú liên quan luôn được giữ lại.",
-  toggleView: "Chuyển giữa Related Reel và chế độ xem thường",
+  toggleView: "Chuyển giữa Related Carousel và chế độ xem thường",
   switchToNormal: "Chuyển sang chế độ xem thường",
-  setAutoOpenName: "Mở ghi chú trong Related Reel",
+  setAutoOpenName: "Mở ghi chú trong Related Carousel",
   setAutoOpenDesc: "Khi bật (mặc định), các ghi chú bạn mở từ trình duyệt tệp, tìm kiếm, liên kết hoặc trình chuyển nhanh, và các ghi chú đang mở khi khởi động, được hiển thị dưới dạng dãy bắt đầu từ ghi chú đó. Để đưa một thẻ về chế độ xem thường, dùng biểu tượng trang ở góc trên bên phải của dãy hoặc biểu tượng trên thanh bên. Ghi chú mới tạo mở ở chế độ xem thường.",
 };

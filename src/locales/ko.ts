@@ -1,14 +1,14 @@
 import type { Strings } from "./en";
 
 export const ko: Strings = {
-  viewTitle: (name: string) => `Related Reel: ${name}`,
-  cmdOpen: "현재 노트를 시작점으로 Related Reel 열기",
+  viewTitle: (name: string) => `Related Carousel: ${name}`,
+  cmdOpen: "현재 노트를 시작점으로 Related Carousel 열기",
   cmdNext: "다음 노트로",
   cmdPrev: "이전 노트로",
   cmdRefresh: "목록 다시 계산",
   cmdOpenInEditor: "표시 중인 노트를 편집기에서 열기",
-  menuOpen: "이 노트를 시작점으로 Related Reel 열기",
-  noticeOpenNoteFirst: "Related Reel: 먼저 노트를 여세요.",
+  menuOpen: "이 노트를 시작점으로 Related Carousel 열기",
+  noticeOpenNoteFirst: "Related Carousel: 먼저 노트를 여세요.",
   loading: "관련 노트를 모으는 중…",
   originMissing: (path: string) => `시작 노트를 찾을 수 없습니다: ${path}`,
   noteMissing: (path: string) => `노트를 찾을 수 없습니다: ${path}`,
@@ -25,7 +25,7 @@ export const ko: Strings = {
   btnOpen: "편집기에서 열기",
   sliderLabel: "목록에서의 위치",
   setGesturesName: "스와이프 동작",
-  setGesturesDesc: "Related Reel 보기에서 옆으로 스와이프해 노트를 넘깁니다. 데스크톱에서는 트랙패드의 두 손가락 가로 스와이프도 사용할 수 있습니다. 동작은 Related Reel 보기 안에서만 적용됩니다.",
+  setGesturesDesc: "Related Carousel 보기에서 옆으로 스와이프해 노트를 넘깁니다. 데스크톱에서는 트랙패드의 두 손가락 가로 스와이프도 사용할 수 있습니다. 동작은 Related Carousel 보기 안에서만 적용됩니다.",
   setCutoffName: "태그 제외 기준 (%)",
   setEmbedsName: "임베드를 링크로 계산",
   setEmbedsDesc: "임베드된 노트(![[노트]])를 링크로 취급합니다.",
@@ -48,8 +48,8 @@ export const ko: Strings = {
   setLinkWeightName: "링크 비중 (%)",
   setLinkWeightDesc: "관련도를 계산할 때 태그에 비해 링크를 얼마나 중시할지. 50%면 링크와 태그를 같게, 100%면 링크만, 0%면 태그만 사용합니다.",
   setCutoffDesc: "이 비율보다 많은 노트에 붙은 태그는 무시합니다. 붙은 노트 수가 관련 노트 상한 이하인 태그는 항상 유지합니다.",
-  toggleView: "Related Reel과 일반 보기 전환",
+  toggleView: "Related Carousel과 일반 보기 전환",
   switchToNormal: "일반 보기로 전환",
-  setAutoOpenName: "노트를 Related Reel로 열기",
+  setAutoOpenName: "노트를 Related Carousel로 열기",
   setAutoOpenDesc: "켜면(기본값) 파일 탐색기, 검색, 링크, 빠른 전환기에서 연 노트와 시작할 때 열려 있는 노트를 그 노트를 시작점으로 한 목록으로 표시합니다. 일반 보기로 돌아가려면 목록 오른쪽 위의 페이지 아이콘이나 리본 아이콘을 사용하세요. 새로 만든 노트는 일반 보기로 열립니다.",
 };

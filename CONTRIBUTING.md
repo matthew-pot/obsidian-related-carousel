@@ -1,12 +1,12 @@
-# Contributing to Related Reel
+# Contributing to Related Carousel
 
-Related Reel is written and maintained by Matthew alone. **Pull requests are not accepted**, and code from other people is not merged, so that the copyright of the whole plugin stays with one author under the [MIT License](LICENSE).
+Related Carousel is written and maintained by Matthew alone. **Pull requests are not accepted**, and code from other people is not merged, so that the copyright of the whole plugin stays with one author under the [MIT License](LICENSE).
 
 Bug reports and suggestions are welcome.
 
 ## Reporting a bug
 
-Please [open an issue](https://github.com/matthew-pot/obsidian-related-reel/issues) and include:
+Please [open an issue](https://github.com/matthew-pot/obsidian-related-carousel/issues) and include:
 
 - What you did, what you expected, and what happened instead.
 - Your Obsidian version, operating system, and whether you use the desktop or mobile app.

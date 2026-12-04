@@ -1,14 +1,14 @@
 import type { Strings } from "./en";
 
 export const tr: Strings = {
-  viewTitle: (name: string) => `Related Reel: ${name}`,
-  cmdOpen: "Geçerli nottan Related Reel'i aç",
+  viewTitle: (name: string) => `Related Carousel: ${name}`,
+  cmdOpen: "Geçerli nottan Related Carousel'i aç",
   cmdNext: "Sonraki nota git",
   cmdPrev: "Önceki nota git",
   cmdRefresh: "Diziyi yeniden hesapla",
   cmdOpenInEditor: "Gösterilen notu düzenleyicide aç",
-  menuOpen: "Bu nottan Related Reel'i aç",
-  noticeOpenNoteFirst: "Related Reel: önce bir not açın.",
+  menuOpen: "Bu nottan Related Carousel'i aç",
+  noticeOpenNoteFirst: "Related Carousel: önce bir not açın.",
   loading: "İlgili notlar toplanıyor…",
   originMissing: (path: string) => `Başlangıç notu bulunamadı: ${path}`,
   noteMissing: (path: string) => `Not bulunamadı: ${path}`,
@@ -25,7 +25,7 @@ export const tr: Strings = {
   btnOpen: "Düzenleyicide aç",
   sliderLabel: "Dizideki konum",
   setGesturesName: "Kaydırma hareketleri",
-  setGesturesDesc: "Notlar arasında geçmek için Related Reel görünümünde yana kaydırın. Masaüstünde izleme dörtgeninde iki parmakla kaydırma da çalışır. Hareketler yalnızca Related Reel görünümünde geçerlidir.",
+  setGesturesDesc: "Notlar arasında geçmek için Related Carousel görünümünde yana kaydırın. Masaüstünde izleme dörtgeninde iki parmakla kaydırma da çalışır. Hareketler yalnızca Related Carousel görünümünde geçerlidir.",
   setCutoffName: "Etiket eşiği (%)",
   setEmbedsName: "Gömmeleri bağlantı say",
   setEmbedsDesc: "Gömülü notları (![[not]]) bağlantı olarak ele al.",
@@ -48,8 +48,8 @@ export const tr: Strings = {
   setLinkWeightName: "Bağlantı ağırlığı (%)",
   setLinkWeightDesc: "İlgi düzeyi ölçülürken bağlantıların etiketlere göre ne kadar sayılacağı. %50'de eşit, %100'de yalnızca bağlantılar, %0'da yalnızca etiketler sayılır.",
   setCutoffDesc: "Notlarınızın bu oranından fazlasında kullanılan etiketleri yok say. İlgili not sınırından fazla notta kullanılmayan etiketler her zaman korunur.",
-  toggleView: "Related Reel ile normal görünüm arasında geçiş yap",
+  toggleView: "Related Carousel ile normal görünüm arasında geçiş yap",
   switchToNormal: "Normal görünüme geç",
-  setAutoOpenName: "Notları Related Reel'de aç",
+  setAutoOpenName: "Notları Related Carousel'de aç",
   setAutoOpenDesc: "Açıkken (varsayılan), dosya gezgini, arama, bağlantılar veya hızlı geçiş ile açtığınız notlar ve başlangıçta açık olan notlar, o nottan başlayan bir dizi olarak gösterilir. Bir sekmeyi normal görünüme döndürmek için dizinin sağ üstündeki sayfa simgesini veya şerit simgesini kullanın. Yeni oluşturulan notlar normal görünümde açılır.",
 };

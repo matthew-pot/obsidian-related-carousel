@@ -1,14 +1,14 @@
 import type { Strings } from "./en";
 
 export const it: Strings = {
-  viewTitle: (name: string) => `Related Reel: ${name}`,
-  cmdOpen: "Apri Related Reel dalla nota corrente",
+  viewTitle: (name: string) => `Related Carousel: ${name}`,
+  cmdOpen: "Apri Related Carousel dalla nota corrente",
   cmdNext: "Vai alla nota successiva",
   cmdPrev: "Vai alla nota precedente",
   cmdRefresh: "Ricalcola la sequenza",
   cmdOpenInEditor: "Apri la nota visualizzata nell’editor",
-  menuOpen: "Apri Related Reel da questa nota",
-  noticeOpenNoteFirst: "Related Reel: apri prima una nota.",
+  menuOpen: "Apri Related Carousel da questa nota",
+  noticeOpenNoteFirst: "Related Carousel: apri prima una nota.",
   loading: "Raccolta delle note correlate…",
   originMissing: (path: string) => `Nota di partenza non trovata: ${path}`,
   noteMissing: (path: string) => `Nota non trovata: ${path}`,
@@ -25,7 +25,7 @@ export const it: Strings = {
   btnOpen: "Apri nell’editor",
   sliderLabel: "Posizione nella sequenza",
   setGesturesName: "Gesti di scorrimento",
-  setGesturesDesc: "Scorri lateralmente nella vista Related Reel per passare da una nota all’altra. Sul desktop funziona anche lo scorrimento con due dita sul trackpad. I gesti valgono solo nella vista Related Reel.",
+  setGesturesDesc: "Scorri lateralmente nella vista Related Carousel per passare da una nota all’altra. Sul desktop funziona anche lo scorrimento con due dita sul trackpad. I gesti valgono solo nella vista Related Carousel.",
   setCutoffName: "Soglia dei tag (%)",
   setEmbedsName: "Conta gli incorporamenti come link",
   setEmbedsDesc: "Tratta le note incorporate (![[nota]]) come link.",
@@ -48,8 +48,8 @@ export const it: Strings = {
   setLinkWeightName: "Peso dei link (%)",
   setLinkWeightDesc: "Quanto contano i link rispetto ai tag nel calcolo della rilevanza. Al 50% contano allo stesso modo; al 100% solo i link; allo 0% solo i tag.",
   setCutoffDesc: "Ignora i tag usati in più di questa quota delle tue note. I tag usati in non più note del limite delle note correlate vengono sempre mantenuti.",
-  toggleView: "Passa tra Related Reel e la vista normale",
+  toggleView: "Passa tra Related Carousel e la vista normale",
   switchToNormal: "Passa alla vista normale",
-  setAutoOpenName: "Apri le note in Related Reel",
+  setAutoOpenName: "Apri le note in Related Carousel",
   setAutoOpenDesc: "Se attivo (predefinito), le note aperte dall’esplora file, dalla ricerca, dai link o dal selettore rapido, e quelle aperte all’avvio, vengono mostrate come sequenza a partire da quella nota. Per tornare alla vista normale in una scheda, usa l’icona della pagina in alto a destra della sequenza o l’icona della barra laterale. Le note appena create si aprono nella vista normale.",
 };

@@ -1,14 +1,14 @@
 import type { Strings } from "./en";
 
 export const es: Strings = {
-  viewTitle: (name: string) => `Related Reel: ${name}`,
-  cmdOpen: "Abrir Related Reel desde la nota actual",
+  viewTitle: (name: string) => `Related Carousel: ${name}`,
+  cmdOpen: "Abrir Related Carousel desde la nota actual",
   cmdNext: "Ir a la nota siguiente",
   cmdPrev: "Ir a la nota anterior",
   cmdRefresh: "Recalcular la secuencia",
   cmdOpenInEditor: "Abrir la nota actual en el editor",
-  menuOpen: "Abrir Related Reel desde esta nota",
-  noticeOpenNoteFirst: "Related Reel: primero abre una nota.",
+  menuOpen: "Abrir Related Carousel desde esta nota",
+  noticeOpenNoteFirst: "Related Carousel: primero abre una nota.",
   loading: "Reuniendo notas relacionadas…",
   originMissing: (path: string) => `No se encontró la nota de inicio: ${path}`,
   noteMissing: (path: string) => `No se encontró la nota: ${path}`,
@@ -25,7 +25,7 @@ export const es: Strings = {
   btnOpen: "Abrir en el editor",
   sliderLabel: "Posición en la secuencia",
   setGesturesName: "Gestos de deslizamiento",
-  setGesturesDesc: "Desliza hacia los lados en la vista de Related Reel para pasar de una nota a otra. En el escritorio también funciona deslizar con dos dedos en el trackpad. Los gestos solo se aplican dentro de la vista de Related Reel.",
+  setGesturesDesc: "Desliza hacia los lados en la vista de Related Carousel para pasar de una nota a otra. En el escritorio también funciona deslizar con dos dedos en el trackpad. Los gestos solo se aplican dentro de la vista de Related Carousel.",
   setCutoffName: "Corte de etiquetas (%)",
   setEmbedsName: "Contar incrustaciones como enlaces",
   setEmbedsDesc: "Tratar las notas incrustadas (![[nota]]) como enlaces.",
@@ -48,8 +48,8 @@ export const es: Strings = {
   setLinkWeightName: "Peso de los enlaces (%)",
   setLinkWeightDesc: "Cuánto cuentan los enlaces frente a las etiquetas al medir la relevancia. Con 50 % cuentan igual; con 100 % solo los enlaces; con 0 % solo las etiquetas.",
   setCutoffDesc: "Ignorar las etiquetas usadas en más de esta proporción de tus notas. Las etiquetas usadas en no más notas que el límite de notas relacionadas siempre se conservan.",
-  toggleView: "Alternar entre Related Reel y la vista normal",
+  toggleView: "Alternar entre Related Carousel y la vista normal",
   switchToNormal: "Cambiar a la vista normal",
-  setAutoOpenName: "Abrir las notas en Related Reel",
+  setAutoOpenName: "Abrir las notas en Related Carousel",
   setAutoOpenDesc: "Si está activado (predeterminado), las notas que abres desde el explorador de archivos, la búsqueda, los enlaces o el selector rápido, y las abiertas al iniciar, se muestran como una secuencia a partir de esa nota. Para volver a la vista normal en una pestaña, usa el icono de página arriba a la derecha de la secuencia o el icono de la barra lateral. Las notas recién creadas se abren en la vista normal.",
 };

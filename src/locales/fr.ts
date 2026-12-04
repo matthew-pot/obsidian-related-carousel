@@ -1,14 +1,14 @@
 import type { Strings } from "./en";
 
 export const fr: Strings = {
-  viewTitle: (name: string) => `Related Reel : ${name}`,
-  cmdOpen: "Ouvrir Related Reel à partir de la note actuelle",
+  viewTitle: (name: string) => `Related Carousel : ${name}`,
+  cmdOpen: "Ouvrir Related Carousel à partir de la note actuelle",
   cmdNext: "Aller à la note suivante",
   cmdPrev: "Aller à la note précédente",
   cmdRefresh: "Recalculer la série",
   cmdOpenInEditor: "Ouvrir la note affichée dans l’éditeur",
-  menuOpen: "Ouvrir Related Reel à partir de cette note",
-  noticeOpenNoteFirst: "Related Reel : ouvrez d’abord une note.",
+  menuOpen: "Ouvrir Related Carousel à partir de cette note",
+  noticeOpenNoteFirst: "Related Carousel : ouvrez d’abord une note.",
   loading: "Collecte des notes liées…",
   originMissing: (path: string) => `Note de départ introuvable : ${path}`,
   noteMissing: (path: string) => `Note introuvable : ${path}`,
@@ -25,7 +25,7 @@ export const fr: Strings = {
   btnOpen: "Ouvrir dans l’éditeur",
   sliderLabel: "Position dans la série",
   setGesturesName: "Gestes de balayage",
-  setGesturesDesc: "Balayez latéralement dans la vue Related Reel pour passer d’une note à l’autre. Sur ordinateur, le balayage à deux doigts sur le pavé tactile fonctionne aussi. Les gestes ne s’appliquent que dans la vue Related Reel.",
+  setGesturesDesc: "Balayez latéralement dans la vue Related Carousel pour passer d’une note à l’autre. Sur ordinateur, le balayage à deux doigts sur le pavé tactile fonctionne aussi. Les gestes ne s’appliquent que dans la vue Related Carousel.",
   setCutoffName: "Seuil des tags (%)",
   setEmbedsName: "Compter les intégrations comme des liens",
   setEmbedsDesc: "Traiter les notes intégrées (![[note]]) comme des liens.",
@@ -48,8 +48,8 @@ export const fr: Strings = {
   setLinkWeightName: "Poids des liens (%)",
   setLinkWeightDesc: "Poids des liens par rapport aux tags dans le calcul de la pertinence. À 50 %, liens et tags comptent autant ; à 100 %, seuls les liens comptent ; à 0 %, seuls les tags.",
   setCutoffDesc: "Ignorer les tags présents sur plus que cette part de vos notes. Les tags présents sur au plus autant de notes que la limite des notes liées sont toujours conservés.",
-  toggleView: "Basculer entre Related Reel et la vue normale",
+  toggleView: "Basculer entre Related Carousel et la vue normale",
   switchToNormal: "Passer à la vue normale",
-  setAutoOpenName: "Ouvrir les notes dans Related Reel",
+  setAutoOpenName: "Ouvrir les notes dans Related Carousel",
   setAutoOpenDesc: "Activé (par défaut), les notes ouvertes depuis l’explorateur de fichiers, la recherche, les liens ou le sélecteur rapide, ainsi que celles ouvertes au démarrage, s’affichent sous forme de série à partir de cette note. Pour revenir à la vue normale dans un onglet, utilisez l’icône de page en haut à droite de la série ou l’icône du ruban. Les notes nouvellement créées s’ouvrent dans la vue normale.",
 };

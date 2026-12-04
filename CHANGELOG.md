@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1
+
+- Renamed from Related Reel to Related Carousel. The plugin ID (`related-reel`), the plugin folder, the command IDs and the view type are unchanged, so settings, hotkeys and open tabs carry over.
+- The English interface and the README call the view a carousel instead of a reel, for example **Rebuild the carousel**.
+
 ## 0.2.0
 
 - Notes open in Related Reel by default: notes opened from the file explorer, search, links or the quick switcher, and notes open at startup, show as a reel starting from that note, in the same tab.

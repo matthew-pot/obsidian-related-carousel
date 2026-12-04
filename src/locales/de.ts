@@ -1,14 +1,14 @@
 import type { Strings } from "./en";
 
 export const de: Strings = {
-  viewTitle: (name: string) => `Related Reel: ${name}`,
-  cmdOpen: "Related Reel ab aktueller Notiz öffnen",
+  viewTitle: (name: string) => `Related Carousel: ${name}`,
+  cmdOpen: "Related Carousel ab aktueller Notiz öffnen",
   cmdNext: "Zur nächsten Notiz",
   cmdPrev: "Zur vorherigen Notiz",
   cmdRefresh: "Reihe neu berechnen",
   cmdOpenInEditor: "Aktuelle Notiz im Editor öffnen",
-  menuOpen: "Related Reel ab dieser Notiz öffnen",
-  noticeOpenNoteFirst: "Related Reel: Öffne zuerst eine Notiz.",
+  menuOpen: "Related Carousel ab dieser Notiz öffnen",
+  noticeOpenNoteFirst: "Related Carousel: Öffne zuerst eine Notiz.",
   loading: "Verwandte Notizen werden gesammelt …",
   originMissing: (path: string) => `Ausgangsnotiz nicht gefunden: ${path}`,
   noteMissing: (path: string) => `Notiz nicht gefunden: ${path}`,
@@ -25,7 +25,7 @@ export const de: Strings = {
   btnOpen: "Im Editor öffnen",
   sliderLabel: "Position in der Reihe",
   setGesturesName: "Wischgesten",
-  setGesturesDesc: "In der Related-Reel-Ansicht seitlich wischen, um zwischen Notizen zu wechseln. Am Desktop funktioniert auch Wischen mit zwei Fingern auf dem Trackpad. Gesten gelten nur in der Related-Reel-Ansicht.",
+  setGesturesDesc: "In der Related-Carousel-Ansicht seitlich wischen, um zwischen Notizen zu wechseln. Am Desktop funktioniert auch Wischen mit zwei Fingern auf dem Trackpad. Gesten gelten nur in der Related-Carousel-Ansicht.",
   setCutoffName: "Tag-Grenze (%)",
   setEmbedsName: "Einbettungen als Links zählen",
   setEmbedsDesc: "Eingebettete Notizen (![[Notiz]]) als Links behandeln.",
@@ -48,8 +48,8 @@ export const de: Strings = {
   setLinkWeightName: "Gewicht der Links (%)",
   setLinkWeightDesc: "Wie stark Links gegenüber Tags in die Relevanz eingehen. Bei 50 % zählen Links und Tags gleich, bei 100 % nur Links, bei 0 % nur Tags.",
   setCutoffDesc: "Tags ignorieren, die auf mehr als diesem Anteil deiner Notizen stehen. Tags auf höchstens so vielen Notizen wie das Limit verwandter Notizen bleiben immer erhalten.",
-  toggleView: "Zwischen Related Reel und normaler Ansicht wechseln",
+  toggleView: "Zwischen Related Carousel und normaler Ansicht wechseln",
   switchToNormal: "Zur normalen Ansicht wechseln",
-  setAutoOpenName: "Notizen in Related Reel öffnen",
+  setAutoOpenName: "Notizen in Related Carousel öffnen",
   setAutoOpenDesc: "Wenn aktiviert (Standard), werden Notizen, die du über den Dateiexplorer, die Suche, Links oder den Schnellwechsler öffnest, sowie beim Start geöffnete Notizen als Reihe ab dieser Notiz angezeigt. Mit dem Seitensymbol oben rechts in der Reihe oder dem Symbol in der Seitenleiste wechselt ein Tab zurück zur normalen Ansicht. Neu erstellte Notizen öffnen sich in der normalen Ansicht.",
 };

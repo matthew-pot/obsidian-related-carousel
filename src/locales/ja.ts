@@ -1,14 +1,14 @@
 import type { Strings } from "./en";
 
 export const ja: Strings = {
-  viewTitle: (name: string) => `Related Reel：${name}`,
-  cmdOpen: "現在のノートを起点にRelated Reelを開く",
+  viewTitle: (name: string) => `Related Carousel：${name}`,
+  cmdOpen: "現在のノートを起点にRelated Carouselを開く",
   cmdNext: "次のノートへ",
   cmdPrev: "前のノートへ",
   cmdRefresh: "列を計算し直す",
   cmdOpenInEditor: "表示中のノートをエディタで開く",
-  menuOpen: "このノートを起点にRelated Reelを開く",
-  noticeOpenNoteFirst: "Related Reel：先にノートを開いてください。",
+  menuOpen: "このノートを起点にRelated Carouselを開く",
+  noticeOpenNoteFirst: "Related Carousel：先にノートを開いてください。",
   loading: "関連するノートを集めています…",
   originMissing: (path: string) => `起点のノートが見つかりません：${path}`,
   noteMissing: (path: string) => `ノートが見つかりません：${path}`,
@@ -25,7 +25,7 @@ export const ja: Strings = {
   btnOpen: "エディタで開く",
   sliderLabel: "列の中の位置",
   setGesturesName: "スワイプ操作",
-  setGesturesDesc: "Related Reelのビューの中で横にスワイプして、ノートを送る。デスクトップではトラックパッドの2本指の横スワイプも使える。ビューの外の操作は変わらない。",
+  setGesturesDesc: "Related Carouselのビューの中で横にスワイプして、ノートを送る。デスクトップではトラックパッドの2本指の横スワイプも使える。ビューの外の操作は変わらない。",
   setCutoffName: "タグの足切り（%）",
   setEmbedsName: "埋め込みをリンクとして数える",
   setEmbedsDesc: "埋め込んだノート（![[ノート]]）をリンクとして扱う。",
@@ -48,8 +48,8 @@ export const ja: Strings = {
   setLinkWeightName: "リンクの比重（%）",
   setLinkWeightDesc: "関連度を計算するとき、リンクをタグに対してどれだけ重く見るか。50%でリンクとタグを同等に扱い、100%でリンクだけ、0%でタグだけを使う。",
   setCutoffDesc: "これを超える割合のノートに付いたタグを無視する。付いているノートが関連ノートの上限件数以下のタグは除外しない。",
-  toggleView: "Related Reelと通常の表示を切り替える",
+  toggleView: "Related Carouselと通常の表示を切り替える",
   switchToNormal: "通常の表示に切り替える",
-  setAutoOpenName: "ノートを開いたら自動でRelated Reelにする",
+  setAutoOpenName: "ノートを開いたら自動でRelated Carouselにする",
   setAutoOpenDesc: "オン（初期値）にすると、ファイル一覧・検索・リンク・クイックスイッチャーから開いたノートと、起動時に開いているノートを、そのノートを起点にした列で表示する。通常の表示に戻すには、列の右上のページのアイコンか、リボンのアイコンを使う。作ったばかりのノートは通常の表示で開く。",
 };

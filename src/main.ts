@@ -16,7 +16,7 @@ export default class RelatedReel extends Plugin {
   override async onload(): Promise<void> {
     this.settings = mergeSettings(await this.loadData());
     this.registerView(VIEW_TYPE, (leaf) => new ReelView(leaf, this));
-    this.registerHoverLinkSource(VIEW_TYPE, { display: "Related Reel", defaultMod: true });
+    this.registerHoverLinkSource(VIEW_TYPE, { display: "Related Carousel", defaultMod: true });
     this.addSettingTab(new ReelSettingTab(this.app, this));
 
     this.autoOpen.load();
@@ -87,7 +87,7 @@ export default class RelatedReel extends Plugin {
     this.autoOpen.unload();
   }
 
-  /** Switches the current tab between Related Reel and the normal view. */
+  /** Switches the current tab between Related Carousel and the normal view. */
   async toggleCurrent(): Promise<void> {
     const reel = this.app.workspace.getActiveViewOfType(ReelView);
     if (reel) {

@@ -1,14 +1,14 @@
 import type { Strings } from "./en";
 
 export const id: Strings = {
-  viewTitle: (name: string) => `Related Reel: ${name}`,
-  cmdOpen: "Buka Related Reel dari catatan saat ini",
+  viewTitle: (name: string) => `Related Carousel: ${name}`,
+  cmdOpen: "Buka Related Carousel dari catatan saat ini",
   cmdNext: "Ke catatan berikutnya",
   cmdPrev: "Ke catatan sebelumnya",
   cmdRefresh: "Hitung ulang urutan",
   cmdOpenInEditor: "Buka catatan yang ditampilkan di editor",
-  menuOpen: "Buka Related Reel dari catatan ini",
-  noticeOpenNoteFirst: "Related Reel: buka catatan terlebih dahulu.",
+  menuOpen: "Buka Related Carousel dari catatan ini",
+  noticeOpenNoteFirst: "Related Carousel: buka catatan terlebih dahulu.",
   loading: "Mengumpulkan catatan terkait…",
   originMissing: (path: string) => `Catatan awal tidak ditemukan: ${path}`,
   noteMissing: (path: string) => `Catatan tidak ditemukan: ${path}`,
@@ -25,7 +25,7 @@ export const id: Strings = {
   btnOpen: "Buka di editor",
   sliderLabel: "Posisi dalam urutan",
   setGesturesName: "Gestur geser",
-  setGesturesDesc: "Geser ke samping di tampilan Related Reel untuk berpindah antarcatatan. Di desktop, geser dua jari di trackpad juga berfungsi. Gestur hanya berlaku di dalam tampilan Related Reel.",
+  setGesturesDesc: "Geser ke samping di tampilan Related Carousel untuk berpindah antarcatatan. Di desktop, geser dua jari di trackpad juga berfungsi. Gestur hanya berlaku di dalam tampilan Related Carousel.",
   setCutoffName: "Batas tag (%)",
   setEmbedsName: "Hitung sematan sebagai tautan",
   setEmbedsDesc: "Perlakukan catatan yang disematkan (![[catatan]]) sebagai tautan.",
@@ -48,8 +48,8 @@ export const id: Strings = {
   setLinkWeightName: "Bobot tautan (%)",
   setLinkWeightDesc: "Seberapa besar tautan dihitung dibanding tag saat mengukur relevansi. Pada 50%, tautan dan tag setara; pada 100%, hanya tautan; pada 0%, hanya tag.",
   setCutoffDesc: "Abaikan tag yang dipakai di lebih dari proporsi catatan ini. Tag yang dipakai di tidak lebih banyak catatan daripada batas catatan terkait selalu dipertahankan.",
-  toggleView: "Beralih antara Related Reel dan tampilan biasa",
+  toggleView: "Beralih antara Related Carousel dan tampilan biasa",
   switchToNormal: "Beralih ke tampilan biasa",
-  setAutoOpenName: "Buka catatan di Related Reel",
+  setAutoOpenName: "Buka catatan di Related Carousel",
   setAutoOpenDesc: "Jika aktif (bawaan), catatan yang Anda buka dari penjelajah berkas, pencarian, tautan, atau pengalih cepat, serta catatan yang terbuka saat mulai, ditampilkan sebagai urutan yang dimulai dari catatan itu. Untuk kembali ke tampilan biasa, gunakan ikon halaman di kanan atas urutan atau ikon pita. Catatan yang baru dibuat dibuka dalam tampilan biasa.",
 };

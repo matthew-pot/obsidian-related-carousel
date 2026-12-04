@@ -7,7 +7,7 @@ import { ReelView, VIEW_TYPE } from "./view";
 const RECENT_CREATE_MS = 5000;
 
 /**
- * Opens notes in Related Reel by default. Notes opened in a tab of the main area (from the file explorer,
+ * Opens notes in Related Carousel by default. Notes opened in a tab of the main area (from the file explorer,
  * search, links, the quick switcher or at startup) show as a reel starting from that note, in the same tab.
  * Switching a tab to the normal view keeps it normal until another note is opened in it.
  */

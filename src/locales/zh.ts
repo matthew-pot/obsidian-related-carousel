@@ -1,14 +1,14 @@
 import type { Strings } from "./en";
 
 export const zh: Strings = {
-  viewTitle: (name: string) => `Related Reel：${name}`,
-  cmdOpen: "以当前笔记为起点打开 Related Reel",
+  viewTitle: (name: string) => `Related Carousel：${name}`,
+  cmdOpen: "以当前笔记为起点打开 Related Carousel",
   cmdNext: "转到下一篇笔记",
   cmdPrev: "转到上一篇笔记",
   cmdRefresh: "重新计算序列",
   cmdOpenInEditor: "在编辑器中打开当前显示的笔记",
-  menuOpen: "以此笔记为起点打开 Related Reel",
-  noticeOpenNoteFirst: "Related Reel：请先打开一篇笔记。",
+  menuOpen: "以此笔记为起点打开 Related Carousel",
+  noticeOpenNoteFirst: "Related Carousel：请先打开一篇笔记。",
   loading: "正在收集相关笔记…",
   originMissing: (path: string) => `找不到起点笔记：${path}`,
   noteMissing: (path: string) => `找不到笔记：${path}`,
@@ -25,7 +25,7 @@ export const zh: Strings = {
   btnOpen: "在编辑器中打开",
   sliderLabel: "在序列中的位置",
   setGesturesName: "滑动手势",
-  setGesturesDesc: "在 Related Reel 视图中左右滑动以切换笔记。在桌面端，也可以用触控板双指横向滑动。手势只在 Related Reel 视图内有效。",
+  setGesturesDesc: "在 Related Carousel 视图中左右滑动以切换笔记。在桌面端，也可以用触控板双指横向滑动。手势只在 Related Carousel 视图内有效。",
   setCutoffName: "标签排除阈值（%）",
   setEmbedsName: "将嵌入算作链接",
   setEmbedsDesc: "将嵌入的笔记（![[笔记]]）视为链接。",
@@ -48,8 +48,8 @@ export const zh: Strings = {
   setLinkWeightName: "链接权重（%）",
   setLinkWeightDesc: "计算相关度时链接相对于标签的权重。50% 时两者同等，100% 时只用链接，0% 时只用标签。",
   setCutoffDesc: "忽略用于超过此比例笔记的标签。所带笔记数不超过相关笔记上限的标签始终保留。",
-  toggleView: "在 Related Reel 和普通视图之间切换",
+  toggleView: "在 Related Carousel 和普通视图之间切换",
   switchToNormal: "切换到普通视图",
-  setAutoOpenName: "用 Related Reel 打开笔记",
+  setAutoOpenName: "用 Related Carousel 打开笔记",
   setAutoOpenDesc: "开启（默认）时，从文件列表、搜索、链接或快速切换打开的笔记，以及启动时打开的笔记，都会以该笔记为起点显示为序列。要让标签页回到普通视图，请使用序列右上角的页面图标或功能区图标。新建的笔记以普通视图打开。",
 };

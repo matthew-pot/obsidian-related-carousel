@@ -1,14 +1,14 @@
 import type { Strings } from "./en";
 
 export const zhTW: Strings = {
-  viewTitle: (name: string) => `Related Reel：${name}`,
-  cmdOpen: "以目前筆記為起點開啟 Related Reel",
+  viewTitle: (name: string) => `Related Carousel：${name}`,
+  cmdOpen: "以目前筆記為起點開啟 Related Carousel",
   cmdNext: "前往下一篇筆記",
   cmdPrev: "前往上一篇筆記",
   cmdRefresh: "重新計算序列",
   cmdOpenInEditor: "在編輯器中開啟目前顯示的筆記",
-  menuOpen: "以此筆記為起點開啟 Related Reel",
-  noticeOpenNoteFirst: "Related Reel：請先開啟一篇筆記。",
+  menuOpen: "以此筆記為起點開啟 Related Carousel",
+  noticeOpenNoteFirst: "Related Carousel：請先開啟一篇筆記。",
   loading: "正在收集相關筆記…",
   originMissing: (path: string) => `找不到起點筆記：${path}`,
   noteMissing: (path: string) => `找不到筆記：${path}`,
@@ -25,7 +25,7 @@ export const zhTW: Strings = {
   btnOpen: "在編輯器中開啟",
   sliderLabel: "在序列中的位置",
   setGesturesName: "滑動手勢",
-  setGesturesDesc: "在 Related Reel 檢視中左右滑動以切換筆記。在桌面版，也可以用觸控板雙指橫向滑動。手勢只在 Related Reel 檢視內有效。",
+  setGesturesDesc: "在 Related Carousel 檢視中左右滑動以切換筆記。在桌面版，也可以用觸控板雙指橫向滑動。手勢只在 Related Carousel 檢視內有效。",
   setCutoffName: "標籤排除門檻（%）",
   setEmbedsName: "將嵌入視為連結",
   setEmbedsDesc: "將嵌入的筆記（![[筆記]]）視為連結。",
@@ -48,8 +48,8 @@ export const zhTW: Strings = {
   setLinkWeightName: "連結比重（%）",
   setLinkWeightDesc: "計算相關度時連結相對於標籤的比重。50% 時兩者同等，100% 時只用連結，0% 時只用標籤。",
   setCutoffDesc: "忽略用於超過此比例筆記的標籤。所附筆記數不超過相關筆記上限的標籤一律保留。",
-  toggleView: "在 Related Reel 與一般檢視之間切換",
+  toggleView: "在 Related Carousel 與一般檢視之間切換",
   switchToNormal: "切換到一般檢視",
-  setAutoOpenName: "以 Related Reel 開啟筆記",
+  setAutoOpenName: "以 Related Carousel 開啟筆記",
   setAutoOpenDesc: "開啟（預設）時，從檔案列表、搜尋、連結或快速切換開啟的筆記，以及啟動時開啟的筆記，都會以該筆記為起點顯示為序列。要讓分頁回到一般檢視，請使用序列右上角的頁面圖示或功能區圖示。新建立的筆記以一般檢視開啟。",
 };

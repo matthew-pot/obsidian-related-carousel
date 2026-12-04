@@ -135,7 +135,7 @@ export class ReelView extends ItemView {
   }
 
   getDisplayText(): string {
-    return this.originPath ? t("viewTitle", basename(this.originPath)) : "Related Reel";
+    return this.originPath ? t("viewTitle", basename(this.originPath)) : "Related Carousel";
   }
 
   override getIcon(): string {
@@ -390,7 +390,7 @@ export class ReelView extends ItemView {
         }
       }
     } catch (e) {
-      console.error("[Related Reel] render failed", e);
+      console.error("[Related Carousel] render failed", e);
       body.createDiv({ cls: "rr-error", text: t("renderFailed", errorMessage(e)) });
     }
   }

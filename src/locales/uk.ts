@@ -1,14 +1,14 @@
 import type { Strings } from "./en";
 
 export const uk: Strings = {
-  viewTitle: (name: string) => `Related Reel: ${name}`,
-  cmdOpen: "Відкрити Related Reel від поточної нотатки",
+  viewTitle: (name: string) => `Related Carousel: ${name}`,
+  cmdOpen: "Відкрити Related Carousel від поточної нотатки",
   cmdNext: "До наступної нотатки",
   cmdPrev: "До попередньої нотатки",
   cmdRefresh: "Перерахувати стрічку",
   cmdOpenInEditor: "Відкрити показану нотатку в редакторі",
-  menuOpen: "Відкрити Related Reel від цієї нотатки",
-  noticeOpenNoteFirst: "Related Reel: спершу відкрийте нотатку.",
+  menuOpen: "Відкрити Related Carousel від цієї нотатки",
+  noticeOpenNoteFirst: "Related Carousel: спершу відкрийте нотатку.",
   loading: "Збираємо пов’язані нотатки…",
   originMissing: (path: string) => `Початкову нотатку не знайдено: ${path}`,
   noteMissing: (path: string) => `Нотатку не знайдено: ${path}`,
@@ -25,7 +25,7 @@ export const uk: Strings = {
   btnOpen: "Відкрити в редакторі",
   sliderLabel: "Позиція в стрічці",
   setGesturesName: "Жести гортання",
-  setGesturesDesc: "Гортайте вбік у вікні Related Reel, щоб переходити між нотатками. На комп’ютері працює й гортання двома пальцями по трекпаду. Жести діють лише у вікні Related Reel.",
+  setGesturesDesc: "Гортайте вбік у вікні Related Carousel, щоб переходити між нотатками. На комп’ютері працює й гортання двома пальцями по трекпаду. Жести діють лише у вікні Related Carousel.",
   setCutoffName: "Поріг тегів (%)",
   setEmbedsName: "Вважати вбудовування посиланнями",
   setEmbedsDesc: "Вважати вбудовані нотатки (![[нотатка]]) посиланнями.",
@@ -48,8 +48,8 @@ export const uk: Strings = {
   setLinkWeightName: "Вага посилань (%)",
   setLinkWeightDesc: "Наскільки посилання важливіші за теги під час розрахунку пов’язаності. За 50 % посилання й теги рівноцінні, за 100 % враховуються лише посилання, за 0 % — лише теги.",
   setCutoffDesc: "Не враховувати теги, що стоять на більшій частці нотаток, ніж ця. Теги, що стоять не більше ніж на стількох нотатках, скільки становить ліміт пов’язаних нотаток, враховуються завжди.",
-  toggleView: "Перемкнути Related Reel і звичайний вигляд",
+  toggleView: "Перемкнути Related Carousel і звичайний вигляд",
   switchToNormal: "Перейти до звичайного вигляду",
-  setAutoOpenName: "Відкривати нотатки в Related Reel",
+  setAutoOpenName: "Відкривати нотатки в Related Carousel",
   setAutoOpenDesc: "Якщо ввімкнено (типово), нотатки, відкриті з провідника, пошуку, за посиланнями або через швидкий перехід, а також відкриті під час запуску, показуються стрічкою, починаючи з цієї нотатки. Повернути вкладці звичайний вигляд можна значком сторінки в правому верхньому куті стрічки або значком на бічній панелі. Нові нотатки відкриваються у звичайному вигляді.",
 };

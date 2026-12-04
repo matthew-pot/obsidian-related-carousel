@@ -1,14 +1,14 @@
 import type { Strings } from "./en";
 
 export const ptBR: Strings = {
-  viewTitle: (name: string) => `Related Reel: ${name}`,
-  cmdOpen: "Abrir Related Reel a partir da nota atual",
+  viewTitle: (name: string) => `Related Carousel: ${name}`,
+  cmdOpen: "Abrir Related Carousel a partir da nota atual",
   cmdNext: "Ir para a próxima nota",
   cmdPrev: "Ir para a nota anterior",
   cmdRefresh: "Recalcular a sequência",
   cmdOpenInEditor: "Abrir a nota exibida no editor",
-  menuOpen: "Abrir Related Reel a partir desta nota",
-  noticeOpenNoteFirst: "Related Reel: abra uma nota primeiro.",
+  menuOpen: "Abrir Related Carousel a partir desta nota",
+  noticeOpenNoteFirst: "Related Carousel: abra uma nota primeiro.",
   loading: "Reunindo notas relacionadas…",
   originMissing: (path: string) => `Nota inicial não encontrada: ${path}`,
   noteMissing: (path: string) => `Nota não encontrada: ${path}`,
@@ -25,7 +25,7 @@ export const ptBR: Strings = {
   btnOpen: "Abrir no editor",
   sliderLabel: "Posição na sequência",
   setGesturesName: "Gestos de deslizar",
-  setGesturesDesc: "Deslize para os lados na visualização do Related Reel para passar de uma nota a outra. No computador, deslizar com dois dedos no trackpad também funciona. Os gestos só valem dentro da visualização do Related Reel.",
+  setGesturesDesc: "Deslize para os lados na visualização do Related Carousel para passar de uma nota a outra. No computador, deslizar com dois dedos no trackpad também funciona. Os gestos só valem dentro da visualização do Related Carousel.",
   setCutoffName: "Corte de tags (%)",
   setEmbedsName: "Contar incorporações como links",
   setEmbedsDesc: "Tratar notas incorporadas (![[nota]]) como links.",
@@ -48,8 +48,8 @@ export const ptBR: Strings = {
   setLinkWeightName: "Peso dos links (%)",
   setLinkWeightDesc: "Quanto os links contam em relação às tags ao medir a relevância. Em 50%, contam igualmente; em 100%, só os links; em 0%, só as tags.",
   setCutoffDesc: "Ignorar tags usadas em mais do que esta proporção das suas notas. Tags usadas em no máximo tantas notas quanto o limite de notas relacionadas são sempre mantidas.",
-  toggleView: "Alternar entre Related Reel e a visualização normal",
+  toggleView: "Alternar entre Related Carousel e a visualização normal",
   switchToNormal: "Mudar para a visualização normal",
-  setAutoOpenName: "Abrir notas no Related Reel",
+  setAutoOpenName: "Abrir notas no Related Carousel",
   setAutoOpenDesc: "Ativado (padrão), as notas abertas pelo explorador de arquivos, pela busca, por links ou pelo alternador rápido, e as abertas ao iniciar, são mostradas como uma sequência a partir dessa nota. Para voltar à visualização normal em uma aba, use o ícone de página no canto superior direito da sequência ou o ícone da faixa lateral. Notas recém-criadas abrem na visualização normal.",
 };
