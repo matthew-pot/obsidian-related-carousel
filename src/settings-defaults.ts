@@ -9,6 +9,10 @@ export interface ReelSettings {
   relatedLimit: number;
   /** β: share of each step of the relevance walk taken along links rather than tags, in percent */
   linkWeightPercent: number;
+  /** Share of each step of the relevance walk taken through words of note titles, in percent (0–50) */
+  titleWeightPercent: number;
+  /** Share of each step of the relevance walk taken through words of note text, in percent (0–50); 0 reads no files */
+  bodyWeightPercent: number;
   /** Tag cutoff, in percent of the vault's Markdown notes */
   cutoffPercent: number;
   /** Count embeds of Markdown notes as links */
@@ -24,6 +28,8 @@ export const DEFAULT_SETTINGS: ReelSettings = {
   gestures: true,
   relatedLimit: 30,
   linkWeightPercent: 50,
+  titleWeightPercent: 20,
+  bodyWeightPercent: 0,
   cutoffPercent: 10,
   embedsAsLinks: true,
   expandNestedTags: true,
@@ -43,6 +49,8 @@ export function mergeSettings(data: unknown): ReelSettings {
   if (typeof src.relatedLimit !== "number" && typeof src.tagLimit === "number") out.relatedLimit = src.tagLimit;
   out.relatedLimit = Math.min(200, Math.max(1, Math.round(out.relatedLimit)));
   out.linkWeightPercent = Math.min(100, Math.max(0, Math.round(out.linkWeightPercent)));
+  out.titleWeightPercent = Math.min(50, Math.max(0, Math.round(out.titleWeightPercent)));
+  out.bodyWeightPercent = Math.min(50, Math.max(0, Math.round(out.bodyWeightPercent)));
   out.cutoffPercent = Math.min(100, Math.max(1, out.cutoffPercent));
   out.hubLimit = Math.min(50, Math.max(0, Math.round(out.hubLimit)));
   return out;

@@ -2,6 +2,7 @@
 .rr-view.view-content {
   --rr-link-color: var(--color-blue);
   --rr-tag-color: var(--color-green);
+  --rr-word-color: var(--color-orange);
   --rr-related-color: var(--color-cyan);
   --rr-hub-color: var(--color-purple);
   --rr-origin-color: var(--text-normal);
@@ -89,6 +90,14 @@
   border-radius: var(--radius-s, 4px);
   padding: 0 6px;
 }
+.rr-shared-word {
+  font-size: var(--font-ui-smaller);
+  color: var(--rr-word-color);
+  border: 1px dashed var(--rr-word-color);
+  border-radius: var(--radius-s, 4px);
+  padding: 0 6px;
+}
+.rr-shared-title-word { border-style: solid; }
 .rr-empty-note, .rr-note-missing { color: var(--text-faint); }
 .rr-error { color: var(--text-error); }
 
@@ -164,10 +173,12 @@
   transform: translate(-50%, -50%) rotate(45deg);
   background-color: var(--rr-origin-color);
 }
-/* Related ticks show why a note is related: blue for a direct link, green for shared tags, both, or gray for indirect */
+/* Related ticks show why a note is related: blue for a direct link, green for shared tags, both,
+   orange for shared words only, or gray for indirect */
 .rr-rel-link { background-color: var(--rr-link-color); }
 .rr-rel-tag { background-color: var(--rr-tag-color); }
 .rr-rel-both { background-color: var(--rr-link-color); box-shadow: 0 0 0 2px var(--background-primary), 0 0 0 3.5px var(--rr-tag-color); }
+.rr-rel-words { background-color: var(--rr-word-color); }
 .rr-rel-indirect { background-color: var(--text-faint); }
 .rr-tick-hub { background-color: var(--rr-hub-color); }
 .rr-thumb {

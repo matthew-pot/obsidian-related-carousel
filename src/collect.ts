@@ -1,8 +1,10 @@
-import { App, TFile, getAllTags, getLinkpath, type Reference } from "obsidian";
+import { App, TFile, getAllTags, getLinkpath, parseFrontMatterAliases, type Reference } from "obsidian";
+import type { BodyIndex } from "./bodyindex";
 import { rankHubs, type LinkGraph } from "./hubs";
 import { buildReel, normalizeTags, type NoteTags, type ReelEntry } from "./reel";
 import { rankRelated } from "./relevance";
 import type { ReelSettings } from "./settings-defaults";
+import { titleWords } from "./terms";
 
 function isNote(f: unknown): f is TFile {
   return f instanceof TFile && f.extension === "md";
@@ -54,17 +56,38 @@ export function allNoteTags(app: App, nested: boolean): NoteTags[] {
   });
 }
 
-export function collectReel(app: App, origin: TFile, s: ReelSettings): ReelEntry[] {
+/** Content words of every Markdown note's title (its file name) and aliases, by path. */
+export function allTitleWords(app: App): Map<string, string[]> {
+  const out = new Map<string, string[]>();
+  for (const f of app.vault.getMarkdownFiles()) {
+    const aliases = parseFrontMatterAliases(app.metadataCache.getFileCache(f)?.frontmatter ?? null) ?? [];
+    out.set(f.path, titleWords(f.basename, aliases));
+  }
+  return out;
+}
+
+/**
+ * The carousel for `origin`. Note text is read (through `bodies`) only when the body word weight is above 0;
+ * everything else comes from the metadata cache.
+ */
+export async function collectReel(app: App, origin: TFile, s: ReelSettings, bodies?: BodyIndex): Promise<ReelEntry[]> {
   const graph = linkGraph(app, s.embedsAsLinks);
   const hubs = s.hubLimit > 0 ? rankHubs(graph, origin.path, s.hubLimit) : [];
+  const notes = allNoteTags(app, s.expandNestedTags);
+  const cutoff = s.cutoffPercent / 100;
+  const bodyLayer = s.bodyWeightPercent > 0 && bodies ? await bodies.layer(notes.map((n) => n.path), cutoff, s.relatedLimit) : undefined;
   const related = rankRelated(
     {
       origin: origin.path,
-      notes: allNoteTags(app, s.expandNestedTags),
+      notes,
       links: graph.out,
-      cutoff: s.cutoffPercent / 100,
+      cutoff,
       limit: s.relatedLimit,
       linkWeight: s.linkWeightPercent / 100,
+      titleWeight: s.titleWeightPercent / 100,
+      bodyWeight: s.bodyWeightPercent / 100,
+      titleWords: s.titleWeightPercent > 0 ? allTitleWords(app) : undefined,
+      bodyLayer,
       exclude: new Set(hubs.map((h) => h.path)),
     },
     (p) => graph.mtime.get(p) ?? 0,

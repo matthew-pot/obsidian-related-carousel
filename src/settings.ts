@@ -44,7 +44,7 @@ export class ReelSettingTab extends PluginSettingTab {
         await save(rebuild);
       }));
     };
-    const slider = (key: "relatedLimit" | "linkWeightPercent" | "cutoffPercent" | "hubLimit", min: number, max: number, step: number) => (setting: Setting) => {
+    const slider = (key: "relatedLimit" | "linkWeightPercent" | "titleWeightPercent" | "bodyWeightPercent" | "cutoffPercent" | "hubLimit", min: number, max: number, step: number) => (setting: Setting) => {
       setting.addSlider((sl) => showSliderValue(sl.setLimits(min, max, step).setValue(s[key])).onChange(async (v) => {
         s[key] = v;
         await save(true);
@@ -65,6 +65,8 @@ export class ReelSettingTab extends PluginSettingTab {
       { name: t("setGesturesName"), desc: t("setGesturesDesc"), build: toggle("gestures", false) },
       { name: t("setRelatedLimitName"), desc: t("setRelatedLimitDesc"), build: slider("relatedLimit", 5, 100, 5) },
       { name: t("setLinkWeightName"), desc: t("setLinkWeightDesc"), build: slider("linkWeightPercent", 0, 100, 5) },
+      { name: t("setTitleWeightName"), desc: t("setTitleWeightDesc"), build: slider("titleWeightPercent", 0, 50, 5) },
+      { name: t("setBodyWeightName"), desc: t("setBodyWeightDesc"), build: slider("bodyWeightPercent", 0, 50, 5) },
       { name: t("setCutoffName"), desc: t("setCutoffDesc"), build: slider("cutoffPercent", 1, 100, 1) },
       { name: t("setHubLimitName"), desc: t("setHubLimitDesc"), build: slider("hubLimit", 0, 30, 1) },
       { name: t("setEmbedsName"), desc: t("setEmbedsDesc"), build: toggle("embedsAsLinks", true) },

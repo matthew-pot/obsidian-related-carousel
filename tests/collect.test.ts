@@ -40,10 +40,10 @@ function fakeApp() {
   };
 }
 
-test("collector: links and tags fused into one ranking; embeds off drops embed-only links", () => {
+test("collector: links and tags fused into one ranking; embeds off drops embed-only links", async () => {
   const app = fakeApp();
   const o = app.vault.getAbstractFileByPath("o.md")!;
-  const reel = collectReel(app as never, o, { ...DEFAULT_SETTINGS });
+  const reel = await collectReel(app as never, o, { ...DEFAULT_SETTINGS });
   const paths = reel.map((e) => e.path);
   assert.equal(reel.find((e) => e.kind === "origin")?.path, "o.md");
   for (const p of ["fm.md", "a.md", "b.md", "emb.md", "back-new.md", "back-old.md", "embed-only.md", "t.md"]) assert.ok(paths.includes(p), p);
@@ -55,7 +55,7 @@ test("collector: links and tags fused into one ranking; embeds off drops embed-o
   const rel = reel.filter((e) => e.kind === "related").map((e) => e.relevance ?? 0);
   for (let i = 1; i < rel.length; i++) assert.ok(rel[i]! <= rel[i - 1]! + 1e-12);
 
-  const noEmbeds = collectReel(app as never, o, { ...DEFAULT_SETTINGS, embedsAsLinks: false, expandNestedTags: false });
+  const noEmbeds = await collectReel(app as never, o, { ...DEFAULT_SETTINGS, embedsAsLinks: false, expandNestedTags: false });
   const p2 = noEmbeds.map((e) => e.path);
   assert.ok(!p2.includes("emb.md") && !p2.includes("embed-only.md") && !p2.includes("t.md"));
 });

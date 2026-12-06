@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0
+
+- Title words: the words of note titles and aliases join the relevance network as a third layer next to links and tags, so notes whose titles share a rare word are related even without links or tags. Words are split with `Intl.Segmenter`, which handles Japanese and Chinese. New setting **Title word weight** (20% by default; 0 turns it off).
+- Body words: the keywords of note text (tf-idf, 32 per note) can join the network as a fourth layer. New setting **Body word weight** (0%, off, by default). Note files are read once and then only when they change, and the body layer is kept between carousels.
+- Shared title and body words are shown under the note title, and related notes that share only words get an orange tick.
+- With both word weights at 0 the ranking is exactly that of 0.2.1.
+
 ## 0.2.1
 
 - Renamed from Related Reel to Related Carousel. The plugin ID (`related-reel`), the plugin folder, the command IDs and the view type are unchanged, so settings, hotkeys and open tabs carry over.

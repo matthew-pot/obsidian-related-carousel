@@ -77,15 +77,18 @@ function relationLabels(e: ReelEntry): string[] {
   else if (e.linkOut) out.push(t("relLinkOut"));
   else if (e.linkIn) out.push(t("relLinkIn"));
   if (e.sharedTags?.length) out.push(t("relTags"));
+  if (e.sharedTitleWords?.length) out.push(t("relTitleWords"));
+  if (e.sharedBodyWords?.length) out.push(t("relBodyWords"));
   if (out.length === 0) out.push(t("relIndirect"));
   return out;
 }
 
-/** Tick style for a related note: linked, tagged, both, or indirect. */
-function relationClass(e: ReelEntry): "both" | "link" | "tag" | "indirect" {
+/** Tick style for a related note: linked, tagged, both, sharing only words, or indirect. */
+function relationClass(e: ReelEntry): "both" | "link" | "tag" | "words" | "indirect" {
   const linked = !!(e.linkOut || e.linkIn);
   const tagged = !!e.sharedTags?.length;
-  return linked && tagged ? "both" : linked ? "link" : tagged ? "tag" : "indirect";
+  const worded = !!(e.sharedTitleWords?.length || e.sharedBodyWords?.length);
+  return linked && tagged ? "both" : linked ? "link" : tagged ? "tag" : worded ? "words" : "indirect";
 }
 
 function isTextInput(el: EventTarget | null): boolean {
@@ -240,15 +243,19 @@ export class ReelView extends ItemView {
     await this.waitForCache();
     if (token !== this.building) return;
     const origin = this.app.vault.getAbstractFileByPath(this.originPath);
-    this.clearSlides();
     if (!(origin instanceof TFile)) {
+      this.clearSlides();
       this.entries = [];
       this.index = 0;
       this.messageEl.setText(t("originMissing", this.originPath));
       this.refreshUI();
       return;
     }
-    this.entries = collectReel(this.app, origin, this.plugin.settings);
+    // Reading note text for body words can take a moment the first time; the old slides stay until then
+    const entries = await collectReel(this.app, origin, this.plugin.settings, this.plugin.bodies);
+    if (token !== this.building) return;
+    this.clearSlides();
+    this.entries = entries;
     const at = keepPath ? this.entries.findIndex((e) => e.path === keepPath) : -1;
     this.index = at >= 0 ? at : originIndex(this.entries);
     this.messageEl.setText(this.entries.length <= 1 ? t("noRelated") : "");
@@ -369,9 +376,15 @@ export class ReelView extends ItemView {
       return;
     }
     page.createDiv({ cls: "rr-note-title inline-title", text: file.basename });
-    if (entry.sharedTags?.length) {
+    if (entry.sharedTags?.length || entry.sharedTitleWords?.length || entry.sharedBodyWords?.length) {
       const tags = page.createDiv({ cls: "rr-shared-tags" });
-      for (const tag of entry.sharedTags) tags.createSpan({ cls: "rr-shared-tag", text: `#${tag}` });
+      for (const tag of entry.sharedTags ?? []) tags.createSpan({ cls: "rr-shared-tag", text: `#${tag}` });
+      // A word shared both in the titles and in the text is shown once, as a title word
+      const titleSet = new Set(entry.sharedTitleWords ?? []);
+      for (const w of entry.sharedTitleWords ?? []) tags.createSpan({ cls: "rr-shared-word rr-shared-title-word", text: w, attr: { "aria-label": t("relTitleWords") } });
+      for (const w of entry.sharedBodyWords ?? []) {
+        if (!titleSet.has(w)) tags.createSpan({ cls: "rr-shared-word", text: w, attr: { "aria-label": t("relBodyWords") } });
+      }
     }
     const body = page.createDiv({ cls: "rr-body markdown-preview-view markdown-rendered" });
     try {

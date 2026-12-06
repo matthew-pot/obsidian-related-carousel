@@ -11,3 +11,7 @@ interface Cache { tags?: { tag: string }[]; frontmatter?: { tags?: string[] } }
 export function getAllTags(cache: Cache): string[] {
   return [...(cache.tags ?? []).map((t) => t.tag), ...(cache.frontmatter?.tags ?? []).map((t) => "#" + t)];
 }
+export function parseFrontMatterAliases(fm: { aliases?: string | string[] } | null): string[] | null {
+  const a = fm?.aliases;
+  return a === undefined ? null : Array.isArray(a) ? a : [a];
+}

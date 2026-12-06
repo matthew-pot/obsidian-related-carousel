@@ -1,5 +1,6 @@
 import { MarkdownView, Notice, Plugin, TFile, debounce, type WorkspaceLeaf } from "obsidian";
 import { AutoOpen } from "./autoopen";
+import { BodyIndex } from "./bodyindex";
 import { t } from "./i18n";
 import { DEFAULT_SETTINGS, ReelSettingTab, mergeSettings, type ReelSettings } from "./settings";
 import { ICON, ReelView, VIEW_TYPE } from "./view";
@@ -7,6 +8,8 @@ import { ICON, ReelView, VIEW_TYPE } from "./view";
 export default class RelatedReel extends Plugin {
   override settings: ReelSettings = { ...DEFAULT_SETTINGS };
   autoOpen = new AutoOpen(this);
+  /** Words of note text, read only when the body word weight is above 0 */
+  bodies = new BodyIndex(this.app);
 
   /** Rebuilds open reels after a settings change, once the slider has stopped moving. */
   scheduleRebuild = debounce(() => {
@@ -85,6 +88,7 @@ export default class RelatedReel extends Plugin {
 
   override onunload(): void {
     this.autoOpen.unload();
+    this.bodies.clear();
   }
 
   /** Switches the current tab between Related Carousel and the normal view. */

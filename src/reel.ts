@@ -1,6 +1,6 @@
 /**
  * Builds the reel: the hub section to the left of the starting note, then the starting note, then the
- * related notes to its right, most relevant first (links and tags together, see relevance.ts).
+ * related notes to its right, most relevant first (links, tags and words together, see relevance.ts).
  * Pure functions only, with no Obsidian imports, so the ordering rules can be tested in Node.
  */
 
@@ -21,6 +21,10 @@ export interface ReelEntry {
   linkIn?: boolean;
   /** Tags shared with the starting note after the cutoff, rarest first */
   sharedTags?: string[];
+  /** Title words shared with the starting note, rarest first */
+  sharedTitleWords?: string[];
+  /** Keywords of the text shared with the starting note, strongest first */
+  sharedBodyWords?: string[];
 }
 
 export interface NoteTags {
@@ -35,7 +39,7 @@ export interface ReelInput {
   /** Hubs around the origin, strongest first (see hubs.ts). They are placed left of the origin. */
   hubs: { path: string; relative: number }[];
   /** Related notes, most relevant first (see relevance.ts), hubs already left out */
-  related: { path: string; relative: number; linkOut: boolean; linkIn: boolean; sharedTags: string[] }[];
+  related: { path: string; relative: number; linkOut: boolean; linkIn: boolean; sharedTags: string[]; sharedTitleWords?: string[]; sharedBodyWords?: string[] }[];
   /** Links of the origin, for marking hubs that are also linked */
   linkedToOrigin: Set<string>;
 }
@@ -108,6 +112,8 @@ export function buildReel(input: ReelInput): ReelEntry[] {
       linkOut: r.linkOut || undefined,
       linkIn: r.linkIn || undefined,
       sharedTags: r.sharedTags.length ? r.sharedTags : undefined,
+      sharedTitleWords: r.sharedTitleWords?.length ? r.sharedTitleWords : undefined,
+      sharedBodyWords: r.sharedBodyWords?.length ? r.sharedBodyWords : undefined,
     });
   }
   return [...hubs.reverse(), { path: input.origin, section: "origin", kind: "origin" }, ...related];
