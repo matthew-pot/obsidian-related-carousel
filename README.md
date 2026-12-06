@@ -46,7 +46,7 @@ You can also run **Open Related Carousel from current note**, or right-click a n
 
 Vertical scrolling works as usual. Wide tables and code blocks scroll sideways first; the carousel moves once they reach their edge.
 
-The slider shows the hub section (purple), the starting note (◆) and the related notes, with a count for each. The color of a related note's tick tells why it is related: blue for a direct link, green for shared tags, blue with a green ring for both, orange for shared words only, gray for an indirect connection. Shared words are shown under the note's title in orange (solid: title words, dashed: body words). The header shows the relevance (1.00 for the most relevant note) and the same reasons. When there are too many notes to show a tick for each, ticks are thinned; the start, the section boundaries and the current note always keep theirs, and dragging still reaches every note.
+The slider shows the hub section (purple), the starting note (◆) and the related notes, with a count for each. The color of a related note's tick tells why it is related: blue for a direct link, green for shared tags, blue with a green ring for both, a gray ring for shared words only, a gray dot for an indirect connection. Shared words are shown under the note's title in gray (solid outline: title words, dashed: body words). The header shows the relevance (1.00 for the most relevant note) and the same reasons. When there are too many notes to show a tick for each, ticks are thinned; the start, the section boundaries and the current note always keep theirs, and dragging still reaches every note.
 
 ### Commands
 

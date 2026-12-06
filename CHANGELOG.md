@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.2
+
+- On phones, the slider sits right under the note again, just above Obsidian's navigation bar. 0.3.1 estimated the bar's height from Obsidian's style variables, which missed on some devices; now the bar is measured on screen, and the slider is lifted by exactly the part of the view it covers (measured again when the window, the theme or the bar changes).
+- Shared words no longer use orange next to the green of tags: word chips under the note title are gray (solid outline for title words, dashed for body words), and related notes that share only words get a gray ring on the slider, apart from the gray dot of an indirect connection.
+
 ## 0.3.1
 
 - On phones, the slider is no longer hidden behind Obsidian's floating navigation bar (or the bar in auto full screen): the carousel leaves room for the bar at the bottom of the view.

@@ -2,7 +2,7 @@
 .rr-view.view-content {
   --rr-link-color: var(--color-blue);
   --rr-tag-color: var(--color-green);
-  --rr-word-color: var(--color-orange);
+  --rr-word-color: var(--text-muted);
   --rr-related-color: var(--color-cyan);
   --rr-hub-color: var(--color-purple);
   --rr-origin-color: var(--text-normal);
@@ -11,7 +11,6 @@
   padding: 0;
   overflow: hidden;
 }
-
 /* Header */
 .rr-header {
   display: flex;
@@ -93,7 +92,7 @@
 .rr-shared-word {
   font-size: var(--font-ui-smaller);
   color: var(--rr-word-color);
-  border: 1px dashed var(--rr-word-color);
+  border: 1px dashed var(--background-modifier-border-hover);
   border-radius: var(--radius-s, 4px);
   padding: 0 6px;
 }
@@ -113,22 +112,11 @@
 /* Slider */
 .rr-slider {
   flex: 0 0 auto;
-  padding: 8px 24px calc(10px + var(--safe-area-inset-bottom, 0px));
+  /* --rr-bottom-inset: how much of the view's bottom Obsidian's mobile navigation bar covers, measured in view.ts */
+  padding: 8px 24px max(calc(10px + var(--safe-area-inset-bottom, 0px)), var(--rr-bottom-inset, 0px));
   border-top: 1px solid var(--background-modifier-border);
   touch-action: none;
   user-select: none;
-}
-/*
- * On phones, Obsidian's navigation bar can sit over the bottom of the view: the floating bar (is-floating-nav),
- * and the bar in auto full screen. Obsidian gives views --view-bottom-spacing for this, as Bases uses it.
- * The floating bar is lifted by --navbar-bottom-offset (at least 12px) rather than by the safe area alone, so
- * the space is also measured from the bar itself, which keeps the slider clear on Android without a safe area.
- */
-.is-phone.auto-full-screen .rr-slider {
-  padding-bottom: calc(var(--view-bottom-spacing, 0px) + 8px);
-}
-.is-phone.is-floating-nav .rr-slider {
-  padding-bottom: calc(max(var(--view-bottom-spacing, 0px), var(--navbar-bottom-offset, 0px) + var(--navbar-height, 0px) - var(--keyboard-height, 0px)) + 8px);
 }
 .rr-slider.rr-hidden { display: none; }
 .rr-track {
@@ -186,11 +174,11 @@
   background-color: var(--rr-origin-color);
 }
 /* Related ticks show why a note is related: blue for a direct link, green for shared tags, both,
-   orange for shared words only, or gray for indirect */
+   a gray ring for shared words only (a weaker signal, so no color of its own), or a gray dot for indirect */
 .rr-rel-link { background-color: var(--rr-link-color); }
 .rr-rel-tag { background-color: var(--rr-tag-color); }
 .rr-rel-both { background-color: var(--rr-link-color); box-shadow: 0 0 0 2px var(--background-primary), 0 0 0 3.5px var(--rr-tag-color); }
-.rr-rel-words { background-color: var(--rr-word-color); }
+.rr-rel-words { background-color: var(--background-primary); box-shadow: inset 0 0 0 1.5px var(--rr-word-color); }
 .rr-rel-indirect { background-color: var(--text-faint); }
 .rr-tick-hub { background-color: var(--rr-hub-color); }
 .rr-thumb {

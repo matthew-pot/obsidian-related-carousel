@@ -1,11 +1,17 @@
-import { Component, ItemView, Keymap, MarkdownRenderer, Scope, TFile, setIcon, type ViewStateResult, type WorkspaceLeaf } from "obsidian";
+import { Component, ItemView, Keymap, MarkdownRenderer, Platform, Scope, TFile, setIcon, type ViewStateResult, type WorkspaceLeaf } from "obsidian";
 import type RelatedReel from "./main";
 import { collectReel } from "./collect";
+import { bottomInset } from "./inset";
 import { t } from "./i18n";
 import { originIndex, visibleTicks, type ReelEntry, type Section } from "./reel";
 
 export const VIEW_TYPE = "related-reel";
 export const ICON = "gallery-horizontal";
+
+/** Space left between the slider and Obsidian's mobile navigation bar, in pixels */
+const NAVBAR_GAP_PX = 8;
+/** The navigation bar slides in and out in about 0.3 s; it is measured again once that is over */
+const NAVBAR_SETTLE_MS = 400;
 
 /** Pixels the pointer must move before a gesture is classified as horizontal or vertical */
 const DECIDE_PX = 10;
@@ -207,9 +213,61 @@ export class ReelView extends ItemView {
     const ro = new ResizeObserver(() => this.renderSlider());
     ro.observe(this.trackEl);
     this.register(() => ro.disconnect());
+    this.watchNavbar();
 
     if (this.originPath && this.entries.length === 0) await this.rebuild();
     else this.refreshUI();
+  }
+
+  override onResize(): void {
+    this.updateBottomInset();
+  }
+
+  /**
+   * On phones, Obsidian's navigation bar can float over the bottom of the view (the floating bar, or the bar
+   * in auto full screen), and where it sits depends on the Obsidian version, the theme and the device. So the
+   * bar is measured rather than assumed: the slider is lifted by exactly the part of the view the bar covers
+   * (or that runs past the bottom of the screen), and sits right under the note, just above the bar.
+   */
+  private watchNavbar(): void {
+    if (!Platform.isMobile) return;
+    const doc = this.contentEl.doc;
+    let timer: number | null = null;
+    const update = () => {
+      this.updateBottomInset();
+      if (timer !== null) window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        timer = null;
+        this.updateBottomInset();
+      }, NAVBAR_SETTLE_MS);
+    };
+    // The bar is shown, hidden and restyled through classes on the body
+    const mo = new MutationObserver(update);
+    mo.observe(doc.body, { attributes: true, attributeFilter: ["class", "style"] });
+    this.register(() => {
+      mo.disconnect();
+      if (timer !== null) window.clearTimeout(timer);
+    });
+    this.registerDomEvent(this.contentEl.win, "resize", update);
+    this.registerEvent(this.app.workspace.on("css-change", update));
+    this.registerEvent(this.app.workspace.on("layout-change", update));
+    update();
+  }
+
+  private updateBottomInset(): void {
+    if (!Platform.isMobile || !this.sliderEl) return;
+    const view = this.contentEl.getBoundingClientRect();
+    if (view.height === 0) return; // hidden tab
+    let coverTop = Infinity;
+    const bar = this.contentEl.doc.querySelector(".mobile-navbar");
+    if (bar?.instanceOf(HTMLElement)) {
+      const r = bar.getBoundingClientRect();
+      const cs = getComputedStyle(bar);
+      const shown = r.height > 0 && cs.display !== "none" && cs.visibility !== "hidden" && Number(cs.opacity) > 0.05;
+      if (shown && r.left < view.right && r.right > view.left) coverTop = r.top;
+    }
+    const inset = bottomInset(view.bottom, this.contentEl.win.innerHeight, coverTop, NAVBAR_GAP_PX);
+    this.contentEl.setCssProps({ "--rr-bottom-inset": `${inset}px` });
   }
 
   override async onClose(): Promise<void> {
