@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1
+
+- On phones, the slider is no longer hidden behind Obsidian's floating navigation bar (or the bar in auto full screen): the carousel leaves room for the bar at the bottom of the view.
+
 ## 0.3.0
 
 - Title words: the words of note titles and aliases join the relevance network as a third layer next to links and tags, so notes whose titles share a rare word are related even without links or tags. Words are split with `Intl.Segmenter`, which handles Japanese and Chinese. New setting **Title word weight** (20% by default; 0 turns it off).

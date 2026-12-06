@@ -118,6 +118,18 @@
   touch-action: none;
   user-select: none;
 }
+/*
+ * On phones, Obsidian's navigation bar can sit over the bottom of the view: the floating bar (is-floating-nav),
+ * and the bar in auto full screen. Obsidian gives views --view-bottom-spacing for this, as Bases uses it.
+ * The floating bar is lifted by --navbar-bottom-offset (at least 12px) rather than by the safe area alone, so
+ * the space is also measured from the bar itself, which keeps the slider clear on Android without a safe area.
+ */
+.is-phone.auto-full-screen .rr-slider {
+  padding-bottom: calc(var(--view-bottom-spacing, 0px) + 8px);
+}
+.is-phone.is-floating-nav .rr-slider {
+  padding-bottom: calc(max(var(--view-bottom-spacing, 0px), var(--navbar-bottom-offset, 0px) + var(--navbar-height, 0px) - var(--keyboard-height, 0px)) + 8px);
+}
 .rr-slider.rr-hidden { display: none; }
 .rr-track {
   position: relative;

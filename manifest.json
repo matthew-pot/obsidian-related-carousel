@@ -1,7 +1,7 @@
 {
 	"id": "related-reel",
 	"name": "Related Carousel",
-	"version": "0.3.0",
+	"version": "0.3.1",
 	"minAppVersion": "1.8.7",
 	"description": "Swipe through the notes related to the current one, one at a time. Links, tags and title words are combined into one network to rank related notes, and hub notes appear on the other side.",
 	"author": "Matthew",
