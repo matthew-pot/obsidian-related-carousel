@@ -89,12 +89,11 @@ function relationLabels(e: ReelEntry): string[] {
   return out;
 }
 
-/** Tick style for a related note: linked, tagged, both, sharing only words, or indirect. */
-function relationClass(e: ReelEntry): "both" | "link" | "tag" | "words" | "indirect" {
+/** Tick style for a related note: linked, tagged, both, or anything else (sharing only words, or indirect). */
+function relationClass(e: ReelEntry): "both" | "link" | "tag" | "indirect" {
   const linked = !!(e.linkOut || e.linkIn);
   const tagged = !!e.sharedTags?.length;
-  const worded = !!(e.sharedTitleWords?.length || e.sharedBodyWords?.length);
-  return linked && tagged ? "both" : linked ? "link" : tagged ? "tag" : worded ? "words" : "indirect";
+  return linked && tagged ? "both" : linked ? "link" : tagged ? "tag" : "indirect";
 }
 
 function isTextInput(el: EventTarget | null): boolean {

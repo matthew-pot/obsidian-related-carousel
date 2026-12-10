@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.3
+
+- The slider is back to the colors of the demo in the README: related notes that share only words get a gray dot, like an indirect connection, instead of a gray ring. The header and the word chips under the title still tell shared words apart.
+
 ## 0.3.2
 
 - On phones, the slider sits right under the note again, just above Obsidian's navigation bar. 0.3.1 estimated the bar's height from Obsidian's style variables, which missed on some devices; now the bar is measured on screen, and the slider is lifted by exactly the part of the view it covers (measured again when the window, the theme or the bar changes).

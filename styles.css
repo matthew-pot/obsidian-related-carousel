@@ -174,11 +174,10 @@
   background-color: var(--rr-origin-color);
 }
 /* Related ticks show why a note is related: blue for a direct link, green for shared tags, both,
-   a gray ring for shared words only (a weaker signal, so no color of its own), or a gray dot for indirect */
+   or a gray dot for anything else (shared words only, or indirect), as in the README's demo */
 .rr-rel-link { background-color: var(--rr-link-color); }
 .rr-rel-tag { background-color: var(--rr-tag-color); }
 .rr-rel-both { background-color: var(--rr-link-color); box-shadow: 0 0 0 2px var(--background-primary), 0 0 0 3.5px var(--rr-tag-color); }
-.rr-rel-words { background-color: var(--background-primary); box-shadow: inset 0 0 0 1.5px var(--rr-word-color); }
 .rr-rel-indirect { background-color: var(--text-faint); }
 .rr-tick-hub { background-color: var(--rr-hub-color); }
 .rr-thumb {
