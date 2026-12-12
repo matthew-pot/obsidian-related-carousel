@@ -22,6 +22,8 @@ export const en = {
   btnNext: "Next note",
   btnRefresh: "Rebuild the carousel",
   btnOpen: "Open in editor",
+  btnReroot: "Start from this note",
+  cmdReroot: "Start the carousel from the current note",
   sliderLabel: "Position in the carousel",
   setGesturesName: "Swipe gestures",
   setGesturesDesc: "Swipe sideways in the Related Carousel view to move between notes. On desktop, two-finger trackpad swipes work too. Gestures only apply inside the Related Carousel view.",

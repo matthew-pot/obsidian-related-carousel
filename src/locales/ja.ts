@@ -23,6 +23,8 @@ export const ja: Strings = {
   btnNext: "次のノート",
   btnRefresh: "列を計算し直す",
   btnOpen: "エディタで開く",
+  btnReroot: "このノートを起点にする",
+  cmdReroot: "表示中のノートを新しい起点にする",
   sliderLabel: "列の中の位置",
   setGesturesName: "スワイプ操作",
   setGesturesDesc: "Related Carouselのビューの中で横にスワイプして、ノートを送る。デスクトップではトラックパッドの2本指の横スワイプも使える。ビューの外の操作は変わらない。",

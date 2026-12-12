@@ -23,6 +23,8 @@ export const uk: Strings = {
   btnNext: "Наступна нотатка",
   btnRefresh: "Перерахувати стрічку",
   btnOpen: "Відкрити в редакторі",
+  btnReroot: "Почати з цієї нотатки",
+  cmdReroot: "Почати карусель із показаної нотатки",
   sliderLabel: "Позиція в стрічці",
   setGesturesName: "Жести гортання",
   setGesturesDesc: "Гортайте вбік у вікні Related Carousel, щоб переходити між нотатками. На комп’ютері працює й гортання двома пальцями по трекпаду. Жести діють лише у вікні Related Carousel.",

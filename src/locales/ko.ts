@@ -23,6 +23,8 @@ export const ko: Strings = {
   btnNext: "다음 노트",
   btnRefresh: "목록 다시 계산",
   btnOpen: "편집기에서 열기",
+  btnReroot: "이 노트를 시작점으로",
+  cmdReroot: "표시 중인 노트를 새 시작점으로 삼기",
   sliderLabel: "목록에서의 위치",
   setGesturesName: "스와이프 동작",
   setGesturesDesc: "Related Carousel 보기에서 옆으로 스와이프해 노트를 넘깁니다. 데스크톱에서는 트랙패드의 두 손가락 가로 스와이프도 사용할 수 있습니다. 동작은 Related Carousel 보기 안에서만 적용됩니다.",

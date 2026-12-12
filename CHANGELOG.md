@@ -1,5 +1,15 @@
 # Changelog
 
+[日本語](CHANGELOG.ja.md)
+
+## 0.4.0
+
+- **Start again from the note in view.** The new crosshair icon in the header, and the new command **Start the carousel from the current note**, make the note in view the starting note, in the same tab. The change is recorded in the tab's history, so Back returns to the carousel of the previous starting note. This reaches further from notes found through tags or words, which have no link to follow.
+- **Edits show right away.** When a note in view is edited in another tab, or changed by sync, its slide is rendered again (keeping the scroll position). The order of the carousel does not change.
+- **Deleted or renamed starting note.** When the starting note is deleted, the carousel says so instead of showing a start that no longer exists. When it is renamed, the tab title follows.
+- **Faster in large vaults.** The network of links, tags and words and the baseline walk (global PageRank) do not depend on the starting note, so they are kept and reused until a note, a link, a tag or a setting changes. Opening a note as a carousel now takes one walk instead of rebuilding the whole network and taking two walks.
+- Tests for the settings, the language detection and the reuse of the network, and a CI workflow that lints, tests and builds every push.
+
 ## 0.3.3
 
 - The slider is back to the colors of the demo in the README: related notes that share only words get a gray dot, like an indirect connection, instead of a gray ring. The header and the word chips under the title still tell shared words apart.

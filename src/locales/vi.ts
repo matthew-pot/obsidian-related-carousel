@@ -23,6 +23,8 @@ export const vi: Strings = {
   btnNext: "Ghi chú tiếp theo",
   btnRefresh: "Tính lại dãy",
   btnOpen: "Mở trong trình soạn thảo",
+  btnReroot: "Lấy ghi chú này làm gốc",
+  cmdReroot: "Bắt đầu lại từ ghi chú đang xem",
   sliderLabel: "Vị trí trong dãy",
   setGesturesName: "Cử chỉ vuốt",
   setGesturesDesc: "Vuốt ngang trong chế độ xem Related Carousel để chuyển giữa các ghi chú. Trên máy tính, vuốt hai ngón trên bàn di chuột cũng dùng được. Cử chỉ chỉ áp dụng bên trong chế độ xem Related Carousel.",

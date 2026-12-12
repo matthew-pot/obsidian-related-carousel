@@ -1,4 +1,4 @@
-import { Component, ItemView, Keymap, MarkdownRenderer, Platform, Scope, TFile, setIcon, type ViewStateResult, type WorkspaceLeaf } from "obsidian";
+import { Component, ItemView, Keymap, MarkdownRenderer, Platform, Scope, TFile, debounce, setIcon, type ViewStateResult, type WorkspaceLeaf } from "obsidian";
 import type RelatedReel from "./main";
 import { collectReel } from "./collect";
 import { bottomInset } from "./inset";
@@ -28,6 +28,8 @@ const WHEEL_THRESHOLD = 60;
 const WHEEL_QUIET_MS = 220;
 /** Minimum average gap between slider ticks, in pixels */
 const TICK_GAP_PX = 7;
+/** Quiet time after an edit before the slides of the edited note are rendered again */
+const RERENDER_MS = 300;
 
 interface ReelState {
   origin?: string;
@@ -114,6 +116,7 @@ export class ReelView extends ItemView {
   private counterEl!: HTMLElement;
   private prevBtn!: HTMLElement;
   private nextBtn!: HTMLElement;
+  private rerootBtn!: HTMLElement;
   private viewportEl!: HTMLElement;
   private messageEl!: HTMLElement;
   private sliderEl!: HTMLElement;
@@ -128,6 +131,9 @@ export class ReelView extends ItemView {
   private wheelLocked = false;
   private wheelTimer: number | null = null;
   private sliderDragging = false;
+  /** Notes edited since their slides were rendered */
+  private edited = new Set<string>();
+  private rerenderEdited = debounce(() => this.renderEdited(), RERENDER_MS, true);
 
   constructor(leaf: WorkspaceLeaf, plugin: RelatedReel) {
     super(leaf);
@@ -161,6 +167,8 @@ export class ReelView extends ItemView {
   override async setState(state: unknown, result: ViewStateResult): Promise<void> {
     const s = (state ?? {}) as ReelState;
     if (typeof s.origin === "string" && s.origin !== this.originPath) {
+      // Moving an open carousel to another starting note is recorded, so Back returns to the previous one
+      if (this.originPath) result.history = true;
       this.originPath = s.origin;
       this.pendingCurrent = typeof s.current === "string" ? s.current : null;
       this.entries = [];
@@ -192,6 +200,7 @@ export class ReelView extends ItemView {
     };
     this.prevBtn = button("chevron-left", t("btnPrev"), () => this.go(this.index - 1));
     this.nextBtn = button("chevron-right", t("btnNext"), () => this.go(this.index + 1));
+    this.rerootBtn = button("crosshair", t("btnReroot"), () => void this.startFromCurrent());
     button("refresh-cw", t("btnRefresh"), () => void this.rebuild(true));
     button("square-pen", t("btnOpen"), () => void this.openCurrentInEditor());
 
@@ -270,6 +279,7 @@ export class ReelView extends ItemView {
   }
 
   override async onClose(): Promise<void> {
+    this.rerenderEdited.cancel();
     this.clearSlides();
     if (this.wheelTimer !== null) window.clearTimeout(this.wheelTimer);
   }
@@ -309,7 +319,7 @@ export class ReelView extends ItemView {
       return;
     }
     // Reading note text for body words can take a moment the first time; the old slides stay until then
-    const entries = await collectReel(this.app, origin, this.plugin.settings, this.plugin.bodies);
+    const entries = await collectReel(this.app, origin, this.plugin.settings, this.plugin.bodies, this.plugin.cache);
     if (token !== this.building) return;
     this.clearSlides();
     this.entries = entries;
@@ -341,18 +351,63 @@ export class ReelView extends ItemView {
     }
     if (changed) {
       this.renderSlider();
+      this.refreshTabTitle();
       this.updateHeader();
       this.app.workspace.requestSaveLayout();
     }
   }
 
-  /** Re-renders a slide whose note was deleted, so it shows that the note is gone. */
+  /**
+   * Re-renders a slide whose note was deleted, so it shows that the note is gone. When the starting note
+   * itself is deleted, the carousel says so instead of showing a start that no longer exists.
+   */
   onDelete(path: string): void {
+    if (path === this.originPath) {
+      void this.rebuild();
+      return;
+    }
     for (const s of [...this.slides.values()]) {
       if (s.path === path) this.removeSlide(s.index);
     }
     this.ensureSlides();
     this.layout(0, false);
+  }
+
+  /**
+   * Shows the edits made to a note (in another tab, or by sync) on its slides. The order of the carousel is
+   * kept, so notes do not move while you read; only the text of the slides is rendered again.
+   */
+  onModify(path: string): void {
+    if (![...this.slides.values()].some((s) => s.path === path)) return;
+    this.edited.add(path);
+    this.rerenderEdited();
+  }
+
+  private renderEdited(): void {
+    // Wait until a drag is over, so the slides do not jump under the finger
+    if (this.drag || this.sliderDragging) {
+      this.rerenderEdited();
+      return;
+    }
+    const edited = this.edited;
+    this.edited = new Set();
+    for (const s of [...this.slides.values()]) {
+      if (!edited.has(s.path)) continue;
+      const scrollTop = s.el.querySelector(".rr-slide-scroll")?.scrollTop ?? 0;
+      this.removeSlide(s.index);
+      this.createSlide(s.index, scrollTop);
+    }
+    this.layout(0, false);
+  }
+
+  /**
+   * Starts the carousel again from the note in view, in the same tab. The change is recorded in the tab's
+   * history, so Back returns to the carousel of the previous starting note.
+   */
+  async startFromCurrent(): Promise<void> {
+    const e = this.entries[this.index];
+    if (!e || e.kind === "origin" || !(this.app.vault.getAbstractFileByPath(e.path) instanceof TFile)) return;
+    await this.leaf.setViewState({ type: VIEW_TYPE, active: true, state: { origin: e.path } });
   }
 
   go(target: number, animate = true): void {
@@ -381,7 +436,10 @@ export class ReelView extends ItemView {
     this.layout(0, false);
     this.updateHeader();
     this.renderSlider();
-    // Updates the tab title
+    this.refreshTabTitle();
+  }
+
+  private refreshTabTitle(): void {
     (this.leaf as unknown as { updateHeader?: () => void }).updateHeader?.();
   }
 
@@ -411,7 +469,8 @@ export class ReelView extends ItemView {
     }
   }
 
-  private createSlide(i: number): void {
+  /** `scrollTop`: where to scroll the slide once it is rendered (to keep the place when it is rendered again). */
+  private createSlide(i: number, scrollTop = 0): void {
     const entry = this.entries[i];
     if (!entry) return;
     const el = this.viewportEl.createDiv({ cls: "rr-slide" });
@@ -421,10 +480,10 @@ export class ReelView extends ItemView {
     const slide: Slide = { index: i, path: entry.path, el, comp };
     this.slides.set(i, slide);
     this.positionSlide(slide, 0);
-    void this.renderSlide(slide, entry);
+    void this.renderSlide(slide, entry, scrollTop);
   }
 
-  private async renderSlide(slide: Slide, entry: ReelEntry): Promise<void> {
+  private async renderSlide(slide: Slide, entry: ReelEntry, scrollTop = 0): Promise<void> {
     const scroller = slide.el.createDiv({ cls: "rr-slide-scroll" });
     const page = scroller.createDiv({ cls: "rr-page" });
     const file = this.app.vault.getAbstractFileByPath(entry.path);
@@ -459,6 +518,7 @@ export class ReelView extends ItemView {
           wrap.appendChild(table);
         }
       }
+      if (scrollTop > 0) scroller.scrollTop = scrollTop;
     } catch (e) {
       console.error("[Related Carousel] render failed", e);
       body.createDiv({ cls: "rr-error", text: t("renderFailed", errorMessage(e)) });
@@ -493,6 +553,7 @@ export class ReelView extends ItemView {
     }
     this.kindEl.setText(kind);
     this.kindEl.dataset.section = e?.section ?? "";
+    this.rerootBtn.toggleClass("is-disabled", !e || e.kind === "origin");
     this.prevBtn.toggleClass("is-disabled", this.index <= 0);
     this.nextBtn.toggleClass("is-disabled", this.index >= n - 1);
   }

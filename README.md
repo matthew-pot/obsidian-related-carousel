@@ -17,7 +17,8 @@ Read the notes related to one note, one at a time. Related Carousel opens a dedi
 - **Tag cutoff.** Tags on more than 10% of your notes are left out of the network, and so are title and body words. Tags on 30 notes or fewer are always kept, so a topic tag in a small vault is not lost. Links to missing notes and to files other than notes are ignored.
 - **Hub section.** To the left of the starting note, strongest first. Hubs are found with Kleinberg's HITS algorithm on the link network around the starting note: a note is a good hub when it links to notes that are themselves linked from good hubs, which makes the hub scores the principal eigenvector of AAᵀ (A: the link matrix). A note is shown when it links to at least two notes around the start and carries more than an even share of the hub score (h² > 1/m). Maps of content are the typical hubs.
 - **Each note appears once.** A hub stays in the hub section.
-- **The carousel does not change while you read.** It is computed when the view opens. Use **Rebuild the carousel** to pick up edits.
+- **The order does not change while you read.** It is computed when the view opens. Use **Rebuild the carousel** to pick up new links, tags and titles. Edits to a note's text (in another tab, or by sync) show on its slide right away, without moving any note.
+- **Start again from any note.** Select the crosshair icon, or run **Start the carousel from the current note**, to make the note in view the new starting note. The tab's Back button returns to the previous starting note.
 
 Tags are case-insensitive and include both inline tags and the `tags` property. A note tagged `#travel/hakone` also counts as tagged `#travel`.
 
@@ -43,6 +44,7 @@ You can also run **Open Related Carousel from current note**, or right-click a n
 | Select the starting note's name in the header | Go back to the starting note |
 | Previous from the starting note | The strongest hub |
 | Select a link in a note | Opens it in a new tab, leaving the carousel where it is |
+| Select the crosshair icon in the header | Start the carousel again from the note in view; Back returns to the previous start |
 
 Vertical scrolling works as usual. Wide tables and code blocks scroll sideways first; the carousel moves once they reach their edge.
 
@@ -57,6 +59,7 @@ None of the commands have default hotkeys.
 - **Go to next note** / **Go to previous note**
 - **Rebuild the carousel**
 - **Open current note in editor**
+- **Start the carousel from the current note**
 
 ### Settings
 

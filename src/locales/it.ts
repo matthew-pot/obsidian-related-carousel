@@ -23,6 +23,8 @@ export const it: Strings = {
   btnNext: "Nota successiva",
   btnRefresh: "Ricalcola la sequenza",
   btnOpen: "Apri nell’editor",
+  btnReroot: "Parti da questa nota",
+  cmdReroot: "Ricomincia il carosello dalla nota mostrata",
   sliderLabel: "Posizione nella sequenza",
   setGesturesName: "Gesti di scorrimento",
   setGesturesDesc: "Scorri lateralmente nella vista Related Carousel per passare da una nota all’altra. Sul desktop funziona anche lo scorrimento con due dita sul trackpad. I gesti valgono solo nella vista Related Carousel.",

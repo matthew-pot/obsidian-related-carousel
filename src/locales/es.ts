@@ -23,6 +23,8 @@ export const es: Strings = {
   btnNext: "Nota siguiente",
   btnRefresh: "Recalcular la secuencia",
   btnOpen: "Abrir en el editor",
+  btnReroot: "Empezar desde esta nota",
+  cmdReroot: "Empezar el carrusel desde la nota actual",
   sliderLabel: "Posición en la secuencia",
   setGesturesName: "Gestos de deslizamiento",
   setGesturesDesc: "Desliza hacia los lados en la vista de Related Carousel para pasar de una nota a otra. En el escritorio también funciona deslizar con dos dedos en el trackpad. Los gestos solo se aplican dentro de la vista de Related Carousel.",

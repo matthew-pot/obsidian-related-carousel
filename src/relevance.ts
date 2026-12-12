@@ -387,8 +387,20 @@ function sharedStrongest(layer: Layer | null, o: number, v: number, max: number)
   return shared.slice(0, max).map(([t]) => layer.names[t]);
 }
 
-/** Notes more relevant to the origin than to a random start (lift > 1), most relevant first. */
-export function rankRelated(input: RelevanceInput, mtime: (path: string) => number = () => 0): RelevanceResult[] {
+/** The part of the ranking that does not depend on the starting note: the network and the baseline π. */
+export interface PreparedRelevance {
+  net: Network;
+  weights: ChannelWeights;
+  alpha: number;
+  /** The walk restarted uniformly over all notes (global PageRank), the baseline of the lift */
+  pi: Float64Array;
+}
+
+/**
+ * Builds the network and computes the baseline π. Neither depends on the starting note, so the result can
+ * be kept and reused for every carousel until the vault or the settings change (see collect.ts).
+ */
+export function prepareRelevance(input: Omit<RelevanceInput, "origin" | "exclude">): PreparedRelevance {
   const titleWeight = input.titleWords ? input.titleWeight ?? 0 : 0;
   const bodyWeight = input.bodyTerms || input.bodyLayer ? input.bodyWeight ?? 0 : 0;
   const net = buildNetwork(input.notes, input.links, input.cutoff, input.limit, {
@@ -396,21 +408,32 @@ export function rankRelated(input: RelevanceInput, mtime: (path: string) => numb
     bodyTerms: bodyWeight > 0 ? input.bodyTerms : undefined,
     bodyLayer: bodyWeight > 0 ? input.bodyLayer : undefined,
   });
-  const o = net.index.get(input.origin);
-  if (o === undefined || input.limit <= 0) return [];
   const n = net.paths.length;
   const alpha = input.restart ?? RESTART;
   const weights = channelWeights(input.linkWeight, titleWeight, bodyWeight);
+  const pi = n > 0 ? walk(net, new Float64Array(n).fill(1 / n), weights, alpha) : new Float64Array(0);
+  return { net, weights, alpha, pi };
+}
+
+/** Notes more relevant to `origin` than to a random start (lift > 1), most relevant first, on a prepared network. */
+export function rankPrepared(
+  prepared: PreparedRelevance,
+  query: { origin: string; links: Map<string, Set<string>>; limit: number; exclude?: Set<string> },
+  mtime: (path: string) => number = () => 0,
+): RelevanceResult[] {
+  const { net, weights, alpha, pi } = prepared;
+  const o = net.index.get(query.origin);
+  if (o === undefined || query.limit <= 0) return [];
+  const n = net.paths.length;
   const personal = new Float64Array(n);
   personal[o] = 1;
   const r = walk(net, personal, weights, alpha);
-  const pi = walk(net, new Float64Array(n).fill(1 / n), weights, alpha);
 
-  const originOut = input.links.get(input.origin) ?? new Set<string>();
+  const originOut = query.links.get(query.origin) ?? new Set<string>();
   const out: RelevanceResult[] = [];
   for (let v = 0; v < n; v++) {
     const path = net.paths[v];
-    if (v === o || input.exclude?.has(path)) continue;
+    if (v === o || query.exclude?.has(path)) continue;
     const score = r[v];
     const base = pi[v];
     if (score <= 1e-15 || base <= 0 || score <= base) continue;
@@ -420,15 +443,20 @@ export function rankRelated(input: RelevanceInput, mtime: (path: string) => numb
       lift: score / base,
       relative: 0,
       linkOut: originOut.has(path),
-      linkIn: input.links.get(path)?.has(input.origin) ?? false,
+      linkIn: query.links.get(path)?.has(query.origin) ?? false,
       sharedTags: sharedRarest(net.tags, o, v),
       sharedTitleWords: sharedRarest(net.title, o, v),
       sharedBodyWords: sharedStrongest(net.body, o, v, SHOWN_BODY_WORDS),
     });
   }
   out.sort((a, b) => b.score - a.score || mtime(b.path) - mtime(a.path) || a.path.localeCompare(b.path));
-  const top = out.slice(0, input.limit);
+  const top = out.slice(0, query.limit);
   const max = top[0]?.score ?? 1;
   for (const e of top) e.relative = e.score / max;
   return top;
+}
+
+/** Notes more relevant to the origin than to a random start (lift > 1), most relevant first. */
+export function rankRelated(input: RelevanceInput, mtime: (path: string) => number = () => 0): RelevanceResult[] {
+  return rankPrepared(prepareRelevance(input), input, mtime);
 }

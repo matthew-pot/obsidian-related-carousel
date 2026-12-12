@@ -1,6 +1,7 @@
 import { MarkdownView, Notice, Plugin, TFile, debounce, type WorkspaceLeaf } from "obsidian";
 import { AutoOpen } from "./autoopen";
 import { BodyIndex } from "./bodyindex";
+import { ReelCache } from "./collect";
 import { t } from "./i18n";
 import { DEFAULT_SETTINGS, ReelSettingTab, mergeSettings, type ReelSettings } from "./settings";
 import { ICON, ReelView, VIEW_TYPE } from "./view";
@@ -10,6 +11,8 @@ export default class RelatedReel extends Plugin {
   autoOpen = new AutoOpen(this);
   /** Words of note text, read only when the body word weight is above 0 */
   bodies = new BodyIndex(this.app);
+  /** The parts of a carousel that do not depend on its starting note, kept until the vault changes */
+  cache = new ReelCache();
 
   /** Rebuilds open reels after a settings change, once the slider has stopped moving. */
   scheduleRebuild = debounce(() => {
@@ -62,6 +65,17 @@ export default class RelatedReel extends Plugin {
     viewCommand("previous", t("cmdPrev"), (v) => v.go(v.index - 1));
     viewCommand("rebuild", t("cmdRefresh"), (v) => void v.rebuild(true));
     viewCommand("open-in-editor", t("cmdOpenInEditor"), (v) => void v.openCurrentInEditor());
+    this.addCommand({
+      id: "start-from-current",
+      name: t("cmdReroot"),
+      icon: "crosshair",
+      checkCallback: (checking) => {
+        const view = this.app.workspace.getActiveViewOfType(ReelView);
+        if (!view || (view.entries[view.index]?.kind ?? "origin") === "origin") return false;
+        if (!checking) void view.startFromCurrent();
+        return true;
+      },
+    });
 
     this.registerEvent(this.app.workspace.on("file-menu", (menu, file) => {
       if (!(file instanceof TFile) || file.extension !== "md") return;
@@ -71,11 +85,23 @@ export default class RelatedReel extends Plugin {
         .onClick(() => void this.openReel(file)));
     }));
 
+    // Links, tags, titles and the set of notes feed the cached network; any change to them invalidates it
+    const invalidate = () => this.cache.invalidate();
+    this.registerEvent(this.app.metadataCache.on("changed", invalidate));
+    this.registerEvent(this.app.metadataCache.on("resolve", invalidate));
+    this.registerEvent(this.app.metadataCache.on("deleted", invalidate));
+    this.registerEvent(this.app.vault.on("create", invalidate));
+    this.registerEvent(this.app.vault.on("modify", (file) => {
+      if (!(file instanceof TFile) || file.extension !== "md") return;
+      for (const view of this.views()) view.onModify(file.path);
+    }));
     this.registerEvent(this.app.vault.on("rename", (file, oldPath) => {
+      invalidate();
       if (!(file instanceof TFile)) return;
       for (const view of this.views()) view.onRename(file, oldPath);
     }));
     this.registerEvent(this.app.vault.on("delete", (file) => {
+      invalidate();
       for (const view of this.views()) view.onDelete(file.path);
     }));
   }
@@ -89,6 +115,7 @@ export default class RelatedReel extends Plugin {
   override onunload(): void {
     this.autoOpen.unload();
     this.bodies.clear();
+    this.cache.invalidate();
   }
 
   /** Switches the current tab between Related Carousel and the normal view. */

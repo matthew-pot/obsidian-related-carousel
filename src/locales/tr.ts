@@ -23,6 +23,8 @@ export const tr: Strings = {
   btnNext: "Sonraki not",
   btnRefresh: "Diziyi yeniden hesapla",
   btnOpen: "Düzenleyicide aç",
+  btnReroot: "Bu nottan başla",
+  cmdReroot: "Karuseli gösterilen nottan yeniden başlat",
   sliderLabel: "Dizideki konum",
   setGesturesName: "Kaydırma hareketleri",
   setGesturesDesc: "Notlar arasında geçmek için Related Carousel görünümünde yana kaydırın. Masaüstünde izleme dörtgeninde iki parmakla kaydırma da çalışır. Hareketler yalnızca Related Carousel görünümünde geçerlidir.",

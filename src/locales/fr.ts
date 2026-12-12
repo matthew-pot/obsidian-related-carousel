@@ -23,6 +23,8 @@ export const fr: Strings = {
   btnNext: "Note suivante",
   btnRefresh: "Recalculer la série",
   btnOpen: "Ouvrir dans l’éditeur",
+  btnReroot: "Partir de cette note",
+  cmdReroot: "Repartir de la note affichée",
   sliderLabel: "Position dans la série",
   setGesturesName: "Gestes de balayage",
   setGesturesDesc: "Balayez latéralement dans la vue Related Carousel pour passer d’une note à l’autre. Sur ordinateur, le balayage à deux doigts sur le pavé tactile fonctionne aussi. Les gestes ne s’appliquent que dans la vue Related Carousel.",

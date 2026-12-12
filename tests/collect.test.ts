@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { TFile } from "obsidian";
-import { collectReel } from "../src/collect";
+import { ReelCache, collectReel } from "../src/collect";
 import { DEFAULT_SETTINGS } from "../src/settings-defaults";
 
 const pos = (offset: number) => ({ position: { start: { offset, line: 0, col: 0 }, end: { offset: offset + 1, line: 0, col: 0 } } });
@@ -58,4 +58,35 @@ test("collector: links and tags fused into one ranking; embeds off drops embed-o
   const noEmbeds = await collectReel(app as never, o, { ...DEFAULT_SETTINGS, embedsAsLinks: false, expandNestedTags: false });
   const p2 = noEmbeds.map((e) => e.path);
   assert.ok(!p2.includes("emb.md") && !p2.includes("embed-only.md") && !p2.includes("t.md"));
+});
+
+test("collector: the cache gives the same carousel, and is rebuilt after invalidate() or a settings change", async () => {
+  const app = fakeApp();
+  let reads = 0;
+  const getFileCache = app.metadataCache.getFileCache;
+  app.metadataCache.getFileCache = (f: TFile) => {
+    reads++;
+    return getFileCache(f);
+  };
+  const o = app.vault.getAbstractFileByPath("o.md")!;
+  const t = app.vault.getAbstractFileByPath("t.md")!;
+  const cache = new ReelCache();
+  const s = { ...DEFAULT_SETTINGS };
+  const plain = await collectReel(app as never, o, s);
+  const plainT = await collectReel(app as never, t, s);
+
+  reads = 0;
+  assert.deepEqual(await collectReel(app as never, o, s, undefined, cache), plain);
+  const first = reads;
+  assert.ok(first > 0);
+  // Another starting note reuses the network: the metadata cache is not read again
+  assert.deepEqual(await collectReel(app as never, t, s, undefined, cache), plainT);
+  assert.equal(reads, first);
+
+  cache.invalidate();
+  await collectReel(app as never, o, s, undefined, cache);
+  assert.ok(reads > first);
+  const afterInvalidate = reads;
+  await collectReel(app as never, o, { ...s, linkWeightPercent: 80 }, undefined, cache);
+  assert.ok(reads > afterInvalidate);
 });

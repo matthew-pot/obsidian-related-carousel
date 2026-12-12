@@ -23,6 +23,8 @@ export const ru: Strings = {
   btnNext: "Следующая заметка",
   btnRefresh: "Пересчитать ленту",
   btnOpen: "Открыть в редакторе",
+  btnReroot: "Начать с этой заметки",
+  cmdReroot: "Начать карусель с показанной заметки",
   sliderLabel: "Позиция в ленте",
   setGesturesName: "Жесты смахивания",
   setGesturesDesc: "Смахивайте вбок в окне Related Carousel, чтобы переходить между заметками. На компьютере работает и смахивание двумя пальцами по трекпаду. Жесты действуют только в окне Related Carousel.",

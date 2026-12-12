@@ -23,6 +23,8 @@ export const zhTW: Strings = {
   btnNext: "下一篇筆記",
   btnRefresh: "重新計算序列",
   btnOpen: "在編輯器中開啟",
+  btnReroot: "以此筆記為起點",
+  cmdReroot: "以目前顯示的筆記為新起點",
   sliderLabel: "在序列中的位置",
   setGesturesName: "滑動手勢",
   setGesturesDesc: "在 Related Carousel 檢視中左右滑動以切換筆記。在桌面版，也可以用觸控板雙指橫向滑動。手勢只在 Related Carousel 檢視內有效。",

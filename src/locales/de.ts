@@ -23,6 +23,8 @@ export const de: Strings = {
   btnNext: "Nächste Notiz",
   btnRefresh: "Reihe neu berechnen",
   btnOpen: "Im Editor öffnen",
+  btnReroot: "Von dieser Notiz aus starten",
+  cmdReroot: "Karussell ab der angezeigten Notiz neu starten",
   sliderLabel: "Position in der Reihe",
   setGesturesName: "Wischgesten",
   setGesturesDesc: "In der Related-Carousel-Ansicht seitlich wischen, um zwischen Notizen zu wechseln. Am Desktop funktioniert auch Wischen mit zwei Fingern auf dem Trackpad. Gesten gelten nur in der Related-Carousel-Ansicht.",

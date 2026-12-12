@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { bodyLayer, buildNetwork, channelWeights, rankRelated, walk, RESTART } from "../src/relevance";
+import { bodyLayer, buildNetwork, channelWeights, prepareRelevance, rankPrepared, rankRelated, walk, RESTART } from "../src/relevance";
 import type { NoteTags } from "../src/reel";
 
 const note = (path: string, ...tags: string[]): NoteTags => ({ path, mtime: 0, tags: new Set(tags) });
@@ -160,4 +160,19 @@ test("body layer keeps only each note's strongest words, and its transition weig
   assert.ok(Math.abs(layer.noteWeights[0]!.reduce((s, x) => s + x, 0) - 1) < 1e-12);
   for (const ws of layer.itemWeights) assert.ok(Math.abs(ws.reduce((s, x) => s + x, 0) - 1) < 1e-12);
   assert.equal(layer.noteItems[2]?.length, 0);
+});
+
+test("a prepared network gives the same ranking as rankRelated, for any starting note", () => {
+  const notes = [note("o", "x"), note("a", "x"), note("b", "y"), note("c", "y"), note("d"), ...fillers(30)];
+  const l = links({ o: ["b"], b: ["c"], c: ["d"], a: ["d"] });
+  const base = { notes, links: l, cutoff: 0.1, limit: 30, linkWeight: 0.5 };
+  const prepared = prepareRelevance(base);
+  for (const origin of ["o", "a", "b", "c", "d"]) {
+    const once = rankRelated({ ...base, origin });
+    const reused = rankPrepared(prepared, { origin, links: l, limit: 30 });
+    assert.deepEqual(reused, once, origin);
+  }
+  // Excluded notes are left out on the prepared network too
+  assert.ok(!rankPrepared(prepared, { origin: "o", links: l, limit: 30, exclude: new Set(["b"]) }).some((r) => r.path === "b"));
+  assert.deepEqual(rankPrepared(prepared, { origin: "missing", links: l, limit: 30 }), []);
 });

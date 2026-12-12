@@ -23,6 +23,8 @@ export const zh: Strings = {
   btnNext: "下一篇笔记",
   btnRefresh: "重新计算序列",
   btnOpen: "在编辑器中打开",
+  btnReroot: "以此笔记为起点",
+  cmdReroot: "以当前显示的笔记为新起点",
   sliderLabel: "在序列中的位置",
   setGesturesName: "滑动手势",
   setGesturesDesc: "在 Related Carousel 视图中左右滑动以切换笔记。在桌面端，也可以用触控板双指横向滑动。手势只在 Related Carousel 视图内有效。",

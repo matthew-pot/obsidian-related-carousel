@@ -23,6 +23,8 @@ export const id: Strings = {
   btnNext: "Catatan berikutnya",
   btnRefresh: "Hitung ulang urutan",
   btnOpen: "Buka di editor",
+  btnReroot: "Mulai dari catatan ini",
+  cmdReroot: "Mulai carousel dari catatan yang ditampilkan",
   sliderLabel: "Posisi dalam urutan",
   setGesturesName: "Gestur geser",
   setGesturesDesc: "Geser ke samping di tampilan Related Carousel untuk berpindah antarcatatan. Di desktop, geser dua jari di trackpad juga berfungsi. Gestur hanya berlaku di dalam tampilan Related Carousel.",

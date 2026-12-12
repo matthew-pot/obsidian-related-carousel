@@ -23,6 +23,8 @@ export const ptBR: Strings = {
   btnNext: "Próxima nota",
   btnRefresh: "Recalcular a sequência",
   btnOpen: "Abrir no editor",
+  btnReroot: "Começar a partir desta nota",
+  cmdReroot: "Recomeçar o carrossel a partir da nota exibida",
   sliderLabel: "Posição na sequência",
   setGesturesName: "Gestos de deslizar",
   setGesturesDesc: "Deslize para os lados na visualização do Related Carousel para passar de uma nota a outra. No computador, deslizar com dois dedos no trackpad também funciona. Os gestos só valem dentro da visualização do Related Carousel.",

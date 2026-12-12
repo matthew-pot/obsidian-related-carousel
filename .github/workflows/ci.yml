@@ -1,0 +1,37 @@
+name: CI
+
+# Lints, tests and builds every push to main and every pull request, so a broken commit is caught before
+# a release tag is pushed (release.yml runs the same checks again on the tag).
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.x"
+          cache: npm
+
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+
+      - name: Check that package.json and manifest.json have the same version
+        run: |
+          pkg=$(node -p "require('./package.json').version")
+          man=$(node -p "require('./manifest.json').version")
+          if [ "$pkg" != "$man" ]; then
+            echo "package.json ($pkg) and manifest.json ($man) disagree"
+            exit 1
+          fi
