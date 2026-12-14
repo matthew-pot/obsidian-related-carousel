@@ -44,6 +44,11 @@ export class BodyIndex {
     return this.cached.layer;
   }
 
+  /** Whether no note has been read yet, so the next carousel reads every note. */
+  isEmpty(): boolean {
+    return this.entries.size === 0;
+  }
+
   clear(): void {
     this.entries.clear();
     this.cached = null;

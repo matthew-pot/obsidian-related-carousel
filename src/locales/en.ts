@@ -59,6 +59,15 @@ export const en = {
   switchToNormal: "Switch to normal view",
   setAutoOpenName: "Open notes in Related Carousel",
   setAutoOpenDesc: "When on (default), notes you open from the file explorer, search, links or the quick switcher, and notes open at startup, show as a carousel starting from that note. Turn a tab back to the normal view with the page icon at the top right of the carousel, or with the ribbon icon. Newly created notes open in the normal view.",
+  loadingBodies: "Reading the text of every note (first time only)…",
+  hintText: "Few notes are related to this one. Turning on body words can find notes with similar content even without links or tags.",
+  hintCaution: (n: number, setting: string) => `Note: the first carousel after turning them on reads all ${n} notes, which can take a few seconds in a large vault or on mobile. Their words are kept in memory, and the order of every carousel changes. To undo, set “${setting}” back to 0 in the settings.`,
+  hintEnable: "Turn on body words",
+  hintDismiss: "Don't show again",
+  noticeBodyOn: (pct: number, setting: string) => `Related Carousel: body words are on (${pct}%). The first carousel reads every note. To turn them off, set “${setting}” to 0 in the settings.`,
+  noticeHintOff: (setting: string) => `Related Carousel: the hint is hidden. Turn on “${setting}” in the settings to see it again.`,
+  setBodyHintName: "Suggest body words",
+  setBodyHintDesc: (n: number) => `When body words are off and fewer than ${n} notes are related, suggest turning them on above the carousel, together with what it costs.`,
 };
 
 export type Strings = typeof en;

@@ -60,4 +60,13 @@ export const zh: Strings = {
   switchToNormal: "切换到普通视图",
   setAutoOpenName: "用 Related Carousel 打开笔记",
   setAutoOpenDesc: "开启（默认）时，从文件列表、搜索、链接或快速切换打开的笔记，以及启动时打开的笔记，都会以该笔记为起点显示为序列。要让标签页回到普通视图，请使用序列右上角的页面图标或功能区图标。新建的笔记以普通视图打开。",
+  loadingBodies: "正在读取所有笔记的正文（仅首次）…",
+  hintText: "与此笔记相关的笔记不多。开启正文词后，即使没有链接或标签，也可能找到内容相近的笔记。",
+  hintCaution: (n: number, setting: string) => `注意：开启后的首次计算会读取全部 ${n} 篇笔记，在大型仓库或移动设备上可能需要几秒。读取的词语会保留在内存中，所有序列的顺序也会改变。如需还原，请在设置中将“${setting}”改回 0。`,
+  hintEnable: "开启正文词",
+  hintDismiss: "不再显示",
+  noticeBodyOn: (pct: number, setting: string) => `Related Carousel：已开启正文词（${pct}%）。首次计算会读取所有笔记。如需关闭，请在设置中将“${setting}”设为 0。`,
+  noticeHintOff: (setting: string) => `Related Carousel：已隐藏提示。在设置中开启“${setting}”即可再次显示。`,
+  setBodyHintName: "提示正文词",
+  setBodyHintDesc: (n: number) => `正文词权重为 0 且相关笔记少于 ${n} 篇时，在序列上方建议开启正文词，并一并说明其代价。`,
 };

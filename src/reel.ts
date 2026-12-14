@@ -119,6 +119,18 @@ export function buildReel(input: ReelInput): ReelEntry[] {
   return [...hubs.reverse(), { path: input.origin, section: "origin", kind: "origin" }, ...related];
 }
 
+/** With fewer related notes than this, the carousel suggests turning on body words */
+export const FEW_RELATED = 5;
+
+/**
+ * Whether to suggest turning on body words: only while they are off, the hint is not turned off, and the
+ * starting note has few related notes. Nothing is suggested for an empty reel (a missing starting note).
+ */
+export function suggestBodyWords(entries: readonly ReelEntry[], bodyWeightPercent: number, hintOn: boolean): boolean {
+  if (!hintOn || bodyWeightPercent > 0 || entries.length === 0) return false;
+  return entries.filter((e) => e.section === "related").length < FEW_RELATED;
+}
+
 /** Index of the starting note in a reel. */
 export function originIndex(entries: ReelEntry[]): number {
   return Math.max(0, entries.findIndex((e) => e.kind === "origin"));

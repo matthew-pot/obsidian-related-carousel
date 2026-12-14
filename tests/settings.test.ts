@@ -32,3 +32,9 @@ test("settings: the old tagLimit becomes the related notes limit, unless related
   assert.equal(mergeSettings({ tagLimit: 40 }).relatedLimit, 40);
   assert.equal(mergeSettings({ tagLimit: 40, relatedLimit: 20 }).relatedLimit, 20);
 });
+
+test("settings: the body word hint is on by default and can be turned off", () => {
+  assert.equal(DEFAULT_SETTINGS.bodyHint, true);
+  assert.equal(mergeSettings({ bodyHint: false }).bodyHint, false);
+  assert.equal(mergeSettings({ bodyHint: "no" }).bodyHint, true);
+});

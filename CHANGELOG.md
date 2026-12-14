@@ -2,6 +2,11 @@
 
 [日本語](CHANGELOG.ja.md)
 
+## 0.5.0
+
+- **Hint for body words.** When body words are off and fewer than 5 notes are related to the starting note, a hint above the carousel suggests turning them on. The hint always says what that costs: the first carousel reads every note (with the number of notes in the vault), which can take a few seconds in a large vault or on mobile, the words are kept in memory, and the order of every carousel changes; and it says how to undo it. **Turn on body words** sets **Body word weight** to 20%; **Don't show again** hides the hint. New setting **Suggest body words** (on by default) brings it back.
+- While body words are read for the first time, the carousel says so instead of only "Collecting related notes".
+
 ## 0.4.0
 
 - **Start again from the note in view.** The new crosshair icon in the header, and the new command **Start the carousel from the current note**, make the note in view the starting note, in the same tab. The change is recorded in the tab's history, so Back returns to the carousel of the previous starting note. This reaches further from notes found through tags or words, which have no link to follow.

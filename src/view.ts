@@ -3,7 +3,7 @@ import type RelatedReel from "./main";
 import { collectReel } from "./collect";
 import { bottomInset } from "./inset";
 import { t } from "./i18n";
-import { originIndex, visibleTicks, type ReelEntry, type Section } from "./reel";
+import { originIndex, suggestBodyWords, visibleTicks, type ReelEntry, type Section } from "./reel";
 
 export const VIEW_TYPE = "related-reel";
 export const ICON = "gallery-horizontal";
@@ -119,6 +119,7 @@ export class ReelView extends ItemView {
   private rerootBtn!: HTMLElement;
   private viewportEl!: HTMLElement;
   private messageEl!: HTMLElement;
+  private hintEl!: HTMLElement;
   private sliderEl!: HTMLElement;
   private trackEl!: HTMLElement;
   private ticksEl!: HTMLElement;
@@ -204,6 +205,7 @@ export class ReelView extends ItemView {
     button("refresh-cw", t("btnRefresh"), () => void this.rebuild(true));
     button("square-pen", t("btnOpen"), () => void this.openCurrentInEditor());
 
+    this.hintEl = root.createDiv({ cls: "rr-hint" });
     this.viewportEl = root.createDiv({ cls: "rr-viewport" });
     this.messageEl = root.createDiv({ cls: "rr-message" });
 
@@ -308,6 +310,9 @@ export class ReelView extends ItemView {
     this.pendingCurrent = null;
     this.messageEl.setText(t("loading"));
     await this.waitForCache();
+    if (token !== this.building) return;
+    // The first carousel after body words are turned on reads every note; say so, since it can take a while
+    if (this.plugin.settings.bodyWeightPercent > 0 && this.plugin.bodies.isEmpty()) this.messageEl.setText(t("loadingBodies"));
     if (token !== this.building) return;
     const origin = this.app.vault.getAbstractFileByPath(this.originPath);
     if (!(origin instanceof TFile)) {
@@ -437,6 +442,28 @@ export class ReelView extends ItemView {
     this.updateHeader();
     this.renderSlider();
     this.refreshTabTitle();
+    this.updateHint();
+  }
+
+  /**
+   * Suggests turning on body words when few notes are related to the starting note. The hint always says
+   * what turning them on costs (reading every note, memory, a new order for every carousel) and how to undo
+   * it, and it can be turned off for good.
+   */
+  updateHint(): void {
+    if (!this.hintEl) return;
+    const s = this.plugin.settings;
+    const show = suggestBodyWords(this.entries, s.bodyWeightPercent, s.bodyHint);
+    this.hintEl.empty();
+    if (!show) return;
+    this.hintEl.createDiv({ cls: "rr-hint-text", text: t("hintText") });
+    const notes = this.app.vault.getMarkdownFiles().length;
+    this.hintEl.createDiv({ cls: "rr-hint-caution", text: t("hintCaution", notes, t("setBodyWeightName")) });
+    const buttons = this.hintEl.createDiv({ cls: "rr-hint-buttons" });
+    const on = buttons.createEl("button", { cls: "mod-cta", text: t("hintEnable") });
+    on.addEventListener("click", () => void this.plugin.enableBodyWords());
+    const off = buttons.createEl("button", { text: t("hintDismiss") });
+    off.addEventListener("click", () => void this.plugin.dismissBodyHint());
   }
 
   private refreshTabTitle(): void {

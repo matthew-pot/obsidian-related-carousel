@@ -60,4 +60,13 @@ export const zhTW: Strings = {
   switchToNormal: "切換到一般檢視",
   setAutoOpenName: "以 Related Carousel 開啟筆記",
   setAutoOpenDesc: "開啟（預設）時，從檔案列表、搜尋、連結或快速切換開啟的筆記，以及啟動時開啟的筆記，都會以該筆記為起點顯示為序列。要讓分頁回到一般檢視，請使用序列右上角的頁面圖示或功能區圖示。新建立的筆記以一般檢視開啟。",
+  loadingBodies: "正在讀取所有筆記的內文（僅第一次）…",
+  hintText: "與此筆記相關的筆記不多。開啟內文詞後，即使沒有連結或標籤，也可能找到內容相近的筆記。",
+  hintCaution: (n: number, setting: string) => `注意：開啟後的第一次計算會讀取全部 ${n} 篇筆記，在大型儲存庫或行動裝置上可能需要幾秒。讀取的詞語會保留在記憶體中，所有序列的順序也會改變。若要還原，請在設定中將「${setting}」改回 0。`,
+  hintEnable: "開啟內文詞",
+  hintDismiss: "不再顯示",
+  noticeBodyOn: (pct: number, setting: string) => `Related Carousel：已開啟內文詞（${pct}%）。第一次計算會讀取所有筆記。若要關閉，請在設定中將「${setting}」設為 0。`,
+  noticeHintOff: (setting: string) => `Related Carousel：已隱藏提示。在設定中開啟「${setting}」即可再次顯示。`,
+  setBodyHintName: "提示內文詞",
+  setBodyHintDesc: (n: number) => `內文詞權重為 0 且相關筆記少於 ${n} 篇時，在序列上方建議開啟內文詞，並一併說明其負擔。`,
 };

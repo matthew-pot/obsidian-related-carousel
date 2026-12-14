@@ -60,4 +60,13 @@ export const fr: Strings = {
   switchToNormal: "Passer à la vue normale",
   setAutoOpenName: "Ouvrir les notes dans Related Carousel",
   setAutoOpenDesc: "Activé (par défaut), les notes ouvertes depuis l’explorateur de fichiers, la recherche, les liens ou le sélecteur rapide, ainsi que celles ouvertes au démarrage, s’affichent sous forme de série à partir de cette note. Pour revenir à la vue normale dans un onglet, utilisez l’icône de page en haut à droite de la série ou l’icône du ruban. Les notes nouvellement créées s’ouvrent dans la vue normale.",
+  loadingBodies: "Lecture du texte de toutes les notes (la première fois seulement)…",
+  hintText: "Peu de notes sont liées à celle-ci. Activer les mots du texte peut trouver des notes au contenu proche, même sans liens ni tags.",
+  hintCaution: (n: number, setting: string) => `Attention : le premier calcul après l’activation lit les ${n} notes, ce qui peut prendre quelques secondes dans un grand coffre ou sur mobile. Leurs mots restent en mémoire, et l’ordre de chaque série change. Pour annuler, remettez « ${setting} » à 0 dans les paramètres.`,
+  hintEnable: "Activer les mots du texte",
+  hintDismiss: "Ne plus afficher",
+  noticeBodyOn: (pct: number, setting: string) => `Related Carousel : mots du texte activés (${pct} %). Le premier calcul lit toutes les notes. Pour les désactiver, remettez « ${setting} » à 0 dans les paramètres.`,
+  noticeHintOff: (setting: string) => `Related Carousel : la suggestion est masquée. Activez « ${setting} » dans les paramètres pour la revoir.`,
+  setBodyHintName: "Suggérer les mots du texte",
+  setBodyHintDesc: (n: number) => `Quand les mots du texte sont désactivés et que moins de ${n} notes sont liées, proposer de les activer au-dessus de la série, avec ce que cela coûte.`,
 };

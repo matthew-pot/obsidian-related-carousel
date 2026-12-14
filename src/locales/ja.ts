@@ -60,4 +60,13 @@ export const ja: Strings = {
   switchToNormal: "通常の表示に切り替える",
   setAutoOpenName: "ノートを開いたら自動でRelated Carouselにする",
   setAutoOpenDesc: "オン（初期値）にすると、ファイル一覧・検索・リンク・クイックスイッチャーから開いたノートと、起動時に開いているノートを、そのノートを起点にした列で表示する。通常の表示に戻すには、列の右上のページのアイコンか、リボンのアイコンを使う。作ったばかりのノートは通常の表示で開く。",
+  loadingBodies: "ノートの本文を読み込んでいます（初回のみ）…",
+  hintText: "このノートに関連するノートは少なめです。本文の語をオンにすると、リンクやタグがなくても内容の近いノートが見つかることがあります。",
+  hintCaution: (n: number, setting: string) => `ご注意：オンにすると、最初の計算で全ノート（${n}件）を読み込むため、大きな保管庫やモバイルでは数秒かかることがあります。読み込んだ語はメモリに保持され、すべての列の並び順が変わります。元に戻すには、設定の「${setting}」を0にしてください。`,
+  hintEnable: "本文の語をオンにする",
+  hintDismiss: "今後表示しない",
+  noticeBodyOn: (pct: number, setting: string) => `Related Carousel：本文の語をオンにしました（${pct}%）。最初の計算で全ノートを読み込みます。オフにするには、設定の「${setting}」を0にしてください。`,
+  noticeHintOff: (setting: string) => `Related Carousel：ヒントを非表示にしました。設定の「${setting}」をオンにすると、また表示されます。`,
+  setBodyHintName: "本文語のヒント",
+  setBodyHintDesc: (n: number) => `本文語の比重が0で、関連するノートが${n}件未満のとき、本文の語をオンにするかどうかを、オンにした場合の負担とあわせて列の上で提案する。`,
 };

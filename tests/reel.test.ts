@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { buildReel, isCut, normalizeTags, originIndex, visibleTicks } from "../src/reel";
+import { FEW_RELATED, buildReel, isCut, normalizeTags, originIndex, suggestBodyWords, visibleTicks, type ReelEntry } from "../src/reel";
 import { resolveLocale, LOCALES } from "../src/i18n-data";
 
 test("cutoff exemption for tags on `limit` notes or fewer", () => {
@@ -50,4 +50,20 @@ test("every locale defines every English key", () => {
   assert.equal(resolveLocale("zh-HK"), "zh-TW");
   assert.equal(resolveLocale("ja"), "ja");
   assert.equal(resolveLocale("xx"), "en");
+});
+
+test("body word hint: only while body words are off, the hint is on, and few notes are related", () => {
+  const reel = (related: number): ReelEntry[] => [
+    { path: "h", section: "hub", kind: "hub" },
+    { path: "o", section: "origin", kind: "origin" },
+    ...Array.from({ length: related }, (_, i): ReelEntry => ({ path: `r${i}`, section: "related", kind: "related" })),
+  ];
+  assert.equal(suggestBodyWords(reel(0), 0, true), true);
+  assert.equal(suggestBodyWords(reel(FEW_RELATED - 1), 0, true), true);
+  // Hubs do not count as related notes
+  assert.equal(suggestBodyWords(reel(FEW_RELATED), 0, true), false);
+  assert.equal(suggestBodyWords(reel(0), 20, true), false);
+  assert.equal(suggestBodyWords(reel(0), 0, false), false);
+  // An empty reel (the starting note is missing) gets no hint
+  assert.equal(suggestBodyWords([], 0, true), false);
 });

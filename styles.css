@@ -225,3 +225,25 @@
 .rr-label-origin { flex: 0 0 auto; }
 .rr-label-hub { color: var(--rr-hub-color); text-align: right; border-right: 1px solid var(--text-faint); padding-right: 6px; }
 .rr-label-related { color: var(--text-accent); border-left: 1px solid var(--text-faint); padding-left: 6px; }
+
+/* Hint: suggests body words when few notes are related */
+.rr-hint {
+  flex: 0 0 auto;
+  margin: 6px 12px 0;
+  padding: 8px 10px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  background: var(--background-secondary);
+  font-size: var(--font-ui-small);
+}
+.rr-hint:empty { display: none; }
+.rr-hint-caution {
+  margin-top: 4px;
+  color: var(--text-muted);
+}
+.rr-hint-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}

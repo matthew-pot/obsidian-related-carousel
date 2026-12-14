@@ -60,4 +60,13 @@ export const de: Strings = {
   switchToNormal: "Zur normalen Ansicht wechseln",
   setAutoOpenName: "Notizen in Related Carousel öffnen",
   setAutoOpenDesc: "Wenn aktiviert (Standard), werden Notizen, die du über den Dateiexplorer, die Suche, Links oder den Schnellwechsler öffnest, sowie beim Start geöffnete Notizen als Reihe ab dieser Notiz angezeigt. Mit dem Seitensymbol oben rechts in der Reihe oder dem Symbol in der Seitenleiste wechselt ein Tab zurück zur normalen Ansicht. Neu erstellte Notizen öffnen sich in der normalen Ansicht.",
+  loadingBodies: "Der Text aller Notizen wird gelesen (nur beim ersten Mal) …",
+  hintText: "Mit dieser Notiz sind nur wenige Notizen verwandt. Mit Textwörtern lassen sich auch ohne Links oder Tags Notizen mit ähnlichem Inhalt finden.",
+  hintCaution: (n: number, setting: string) => `Hinweis: Die erste Berechnung danach liest alle ${n} Notizen, was in einem großen Vault oder auf Mobilgeräten einige Sekunden dauern kann. Ihre Wörter bleiben im Arbeitsspeicher, und die Reihenfolge jeder Reihe ändert sich. Zum Rückgängigmachen „${setting}“ in den Einstellungen wieder auf 0 setzen.`,
+  hintEnable: "Textwörter einschalten",
+  hintDismiss: "Nicht mehr anzeigen",
+  noticeBodyOn: (pct: number, setting: string) => `Related Carousel: Textwörter sind eingeschaltet (${pct} %). Die erste Berechnung liest alle Notizen. Zum Ausschalten „${setting}“ in den Einstellungen auf 0 setzen.`,
+  noticeHintOff: (setting: string) => `Related Carousel: Der Hinweis ist ausgeblendet. Schalte „${setting}“ in den Einstellungen ein, um ihn wieder zu sehen.`,
+  setBodyHintName: "Textwörter vorschlagen",
+  setBodyHintDesc: (n: number) => `Wenn Textwörter aus sind und weniger als ${n} Notizen verwandt sind, über der Reihe vorschlagen, sie einzuschalten – zusammen mit dem, was das kostet.`,
 };

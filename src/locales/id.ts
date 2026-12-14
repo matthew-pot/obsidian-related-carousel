@@ -60,4 +60,13 @@ export const id: Strings = {
   switchToNormal: "Beralih ke tampilan biasa",
   setAutoOpenName: "Buka catatan di Related Carousel",
   setAutoOpenDesc: "Jika aktif (bawaan), catatan yang Anda buka dari penjelajah berkas, pencarian, tautan, atau pengalih cepat, serta catatan yang terbuka saat mulai, ditampilkan sebagai urutan yang dimulai dari catatan itu. Untuk kembali ke tampilan biasa, gunakan ikon halaman di kanan atas urutan atau ikon pita. Catatan yang baru dibuat dibuka dalam tampilan biasa.",
+  loadingBodies: "Membaca teks semua catatan (hanya pertama kali)…",
+  hintText: "Hanya sedikit catatan yang terkait dengan catatan ini. Menyalakan kata teks dapat menemukan catatan dengan isi serupa meski tanpa tautan atau tag.",
+  hintCaution: (n: number, setting: string) => `Perhatian: perhitungan pertama setelah dinyalakan membaca semua ${n} catatan, yang bisa memakan beberapa detik di vault besar atau di ponsel. Kata-katanya disimpan di memori, dan susunan setiap urutan berubah. Untuk membatalkan, atur “${setting}” kembali ke 0 di pengaturan.`,
+  hintEnable: "Nyalakan kata teks",
+  hintDismiss: "Jangan tampilkan lagi",
+  noticeBodyOn: (pct: number, setting: string) => `Related Carousel: kata teks dinyalakan (${pct}%). Perhitungan pertama membaca semua catatan. Untuk mematikannya, atur “${setting}” ke 0 di pengaturan.`,
+  noticeHintOff: (setting: string) => `Related Carousel: saran disembunyikan. Nyalakan “${setting}” di pengaturan untuk menampilkannya lagi.`,
+  setBodyHintName: "Sarankan kata teks",
+  setBodyHintDesc: (n: number) => `Saat kata teks mati dan kurang dari ${n} catatan terkait, sarankan untuk menyalakannya di atas urutan, beserta biayanya.`,
 };

@@ -60,4 +60,13 @@ export const ko: Strings = {
   switchToNormal: "일반 보기로 전환",
   setAutoOpenName: "노트를 Related Carousel로 열기",
   setAutoOpenDesc: "켜면(기본값) 파일 탐색기, 검색, 링크, 빠른 전환기에서 연 노트와 시작할 때 열려 있는 노트를 그 노트를 시작점으로 한 목록으로 표시합니다. 일반 보기로 돌아가려면 목록 오른쪽 위의 페이지 아이콘이나 리본 아이콘을 사용하세요. 새로 만든 노트는 일반 보기로 열립니다.",
+  loadingBodies: "모든 노트의 본문을 읽는 중(처음 한 번만)…",
+  hintText: "이 노트와 관련된 노트가 적습니다. 본문 단어를 켜면 링크나 태그가 없어도 내용이 비슷한 노트를 찾을 수 있습니다.",
+  hintCaution: (n: number, setting: string) => `주의: 켠 뒤 첫 계산에서 노트 ${n}개를 모두 읽으므로, 큰 보관소나 모바일에서는 몇 초 걸릴 수 있습니다. 읽은 단어는 메모리에 유지되고, 모든 목록의 순서가 바뀝니다. 되돌리려면 설정에서 “${setting}”을 0으로 하세요.`,
+  hintEnable: "본문 단어 켜기",
+  hintDismiss: "다시 표시하지 않기",
+  noticeBodyOn: (pct: number, setting: string) => `Related Carousel: 본문 단어를 켰습니다(${pct}%). 첫 계산에서 모든 노트를 읽습니다. 끄려면 설정에서 “${setting}”을 0으로 하세요.`,
+  noticeHintOff: (setting: string) => `Related Carousel: 안내를 숨겼습니다. 설정에서 “${setting}”을 켜면 다시 표시됩니다.`,
+  setBodyHintName: "본문 단어 안내",
+  setBodyHintDesc: (n: number) => `본문 단어 가중치가 0이고 관련 노트가 ${n}개 미만일 때, 목록 위에서 본문 단어를 켤지 그 부담과 함께 제안합니다.`,
 };

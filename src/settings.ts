@@ -1,8 +1,9 @@
 import { App, PluginSettingTab, Setting, SettingDefinitionItem, SliderComponent, requireApiVersion } from "obsidian";
 import type RelatedReel from "./main";
 import { t } from "./i18n";
+import { FEW_RELATED } from "./reel";
 
-export { DEFAULT_SETTINGS, mergeSettings, type ReelSettings } from "./settings-defaults";
+export { BODY_HINT_WEIGHT, DEFAULT_SETTINGS, mergeSettings, type ReelSettings } from "./settings-defaults";
 
 /**
  * From Obsidian 1.13.0 a slider always shows its value next to it, and setDynamicTooltip() is deprecated.
@@ -67,6 +68,17 @@ export class ReelSettingTab extends PluginSettingTab {
       { name: t("setLinkWeightName"), desc: t("setLinkWeightDesc"), build: slider("linkWeightPercent", 0, 100, 5) },
       { name: t("setTitleWeightName"), desc: t("setTitleWeightDesc"), build: slider("titleWeightPercent", 0, 50, 5) },
       { name: t("setBodyWeightName"), desc: t("setBodyWeightDesc"), build: slider("bodyWeightPercent", 0, 50, 5) },
+      {
+        name: t("setBodyHintName"),
+        desc: t("setBodyHintDesc", FEW_RELATED),
+        build: (setting) => {
+          setting.addToggle((tg) => tg.setValue(s.bodyHint).onChange(async (v) => {
+            s.bodyHint = v;
+            await save(false);
+            this.plugin.refreshHints();
+          }));
+        },
+      },
       { name: t("setCutoffName"), desc: t("setCutoffDesc"), build: slider("cutoffPercent", 1, 100, 1) },
       { name: t("setHubLimitName"), desc: t("setHubLimitDesc"), build: slider("hubLimit", 0, 30, 1) },
       { name: t("setEmbedsName"), desc: t("setEmbedsDesc"), build: toggle("embedsAsLinks", true) },

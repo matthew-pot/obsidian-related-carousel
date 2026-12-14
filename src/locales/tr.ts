@@ -60,4 +60,13 @@ export const tr: Strings = {
   switchToNormal: "Normal görünüme geç",
   setAutoOpenName: "Notları Related Carousel'de aç",
   setAutoOpenDesc: "Açıkken (varsayılan), dosya gezgini, arama, bağlantılar veya hızlı geçiş ile açtığınız notlar ve başlangıçta açık olan notlar, o nottan başlayan bir dizi olarak gösterilir. Bir sekmeyi normal görünüme döndürmek için dizinin sağ üstündeki sayfa simgesini veya şerit simgesini kullanın. Yeni oluşturulan notlar normal görünümde açılır.",
+  loadingBodies: "Tüm notların metni okunuyor (yalnızca ilk sefer)…",
+  hintText: "Bu notla ilgili az sayıda not var. Metin kelimelerini açmak, bağlantı veya etiket olmasa da içeriği benzer notları bulabilir.",
+  hintCaution: (n: number, setting: string) => `Dikkat: açtıktan sonraki ilk hesaplama ${n} notun tümünü okur; büyük bir kasada veya mobilde birkaç saniye sürebilir. Kelimeleri bellekte tutulur ve her dizinin sırası değişir. Geri almak için ayarlarda “${setting}” değerini yeniden 0 yapın.`,
+  hintEnable: "Metin kelimelerini aç",
+  hintDismiss: "Bir daha gösterme",
+  noticeBodyOn: (pct: number, setting: string) => `Related Carousel: metin kelimeleri açıldı (%${pct}). İlk hesaplama tüm notları okur. Kapatmak için ayarlarda “${setting}” değerini 0 yapın.`,
+  noticeHintOff: (setting: string) => `Related Carousel: öneri gizlendi. Yeniden görmek için ayarlarda “${setting}” seçeneğini açın.`,
+  setBodyHintName: "Metin kelimelerini öner",
+  setBodyHintDesc: (n: number) => `Metin kelimeleri kapalıyken ve ${n} nottan az ilgili not varken, dizinin üstünde bunları açmayı, maliyetiyle birlikte önerir.`,
 };

@@ -13,6 +13,8 @@ export interface ReelSettings {
   titleWeightPercent: number;
   /** Share of each step of the relevance walk taken through words of note text, in percent (0–50); 0 reads no files */
   bodyWeightPercent: number;
+  /** Suggest turning on body words, above the carousel, when they are off and few notes are related */
+  bodyHint: boolean;
   /** Tag cutoff, in percent of the vault's Markdown notes */
   cutoffPercent: number;
   /** Count embeds of Markdown notes as links */
@@ -23,6 +25,9 @@ export interface ReelSettings {
   hubLimit: number;
 }
 
+/** Body word weight set by the "turn on" button of the hint, the same as the default title word weight */
+export const BODY_HINT_WEIGHT = 20;
+
 export const DEFAULT_SETTINGS: ReelSettings = {
   autoOpen: true,
   gestures: true,
@@ -30,6 +35,7 @@ export const DEFAULT_SETTINGS: ReelSettings = {
   linkWeightPercent: 50,
   titleWeightPercent: 20,
   bodyWeightPercent: 0,
+  bodyHint: true,
   cutoffPercent: 10,
   embedsAsLinks: true,
   expandNestedTags: true,

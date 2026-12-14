@@ -60,4 +60,13 @@ export const es: Strings = {
   switchToNormal: "Cambiar a la vista normal",
   setAutoOpenName: "Abrir las notas en Related Carousel",
   setAutoOpenDesc: "Si está activado (predeterminado), las notas que abres desde el explorador de archivos, la búsqueda, los enlaces o el selector rápido, y las abiertas al iniciar, se muestran como una secuencia a partir de esa nota. Para volver a la vista normal en una pestaña, usa el icono de página arriba a la derecha de la secuencia o el icono de la barra lateral. Las notas recién creadas se abren en la vista normal.",
+  loadingBodies: "Leyendo el texto de todas las notas (solo la primera vez)…",
+  hintText: "Hay pocas notas relacionadas con esta. Activar las palabras del texto puede encontrar notas de contenido parecido aunque no tengan enlaces ni etiquetas.",
+  hintCaution: (n: number, setting: string) => `Atención: el primer cálculo tras activarlas lee las ${n} notas, lo que puede tardar unos segundos en una bóveda grande o en el móvil. Sus palabras se guardan en memoria y cambia el orden de todas las secuencias. Para deshacerlo, vuelve a poner «${setting}» en 0 en los ajustes.`,
+  hintEnable: "Activar las palabras del texto",
+  hintDismiss: "No volver a mostrar",
+  noticeBodyOn: (pct: number, setting: string) => `Related Carousel: palabras del texto activadas (${pct} %). El primer cálculo lee todas las notas. Para desactivarlas, pon «${setting}» en 0 en los ajustes.`,
+  noticeHintOff: (setting: string) => `Related Carousel: la sugerencia está oculta. Activa «${setting}» en los ajustes para volver a verla.`,
+  setBodyHintName: "Sugerir las palabras del texto",
+  setBodyHintDesc: (n: number) => `Cuando las palabras del texto están desactivadas y hay menos de ${n} notas relacionadas, sugiere activarlas encima de la secuencia, junto con lo que cuesta.`,
 };

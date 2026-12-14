@@ -60,4 +60,13 @@ export const ptBR: Strings = {
   switchToNormal: "Mudar para a visualização normal",
   setAutoOpenName: "Abrir notas no Related Carousel",
   setAutoOpenDesc: "Ativado (padrão), as notas abertas pelo explorador de arquivos, pela busca, por links ou pelo alternador rápido, e as abertas ao iniciar, são mostradas como uma sequência a partir dessa nota. Para voltar à visualização normal em uma aba, use o ícone de página no canto superior direito da sequência ou o ícone da faixa lateral. Notas recém-criadas abrem na visualização normal.",
+  loadingBodies: "Lendo o texto de todas as notas (só na primeira vez)…",
+  hintText: "Poucas notas estão relacionadas a esta. Ativar as palavras do texto pode encontrar notas de conteúdo parecido mesmo sem links ou tags.",
+  hintCaution: (n: number, setting: string) => `Atenção: o primeiro cálculo depois de ativar lê todas as ${n} notas, o que pode levar alguns segundos em um cofre grande ou no celular. As palavras ficam na memória, e a ordem de todas as sequências muda. Para desfazer, volte “${setting}” para 0 nas configurações.`,
+  hintEnable: "Ativar as palavras do texto",
+  hintDismiss: "Não mostrar de novo",
+  noticeBodyOn: (pct: number, setting: string) => `Related Carousel: palavras do texto ativadas (${pct}%). O primeiro cálculo lê todas as notas. Para desativar, coloque “${setting}” em 0 nas configurações.`,
+  noticeHintOff: (setting: string) => `Related Carousel: a sugestão está oculta. Ative “${setting}” nas configurações para vê-la de novo.`,
+  setBodyHintName: "Sugerir as palavras do texto",
+  setBodyHintDesc: (n: number) => `Quando as palavras do texto estão desativadas e há menos de ${n} notas relacionadas, sugere ativá-las acima da sequência, junto com o que isso custa.`,
 };

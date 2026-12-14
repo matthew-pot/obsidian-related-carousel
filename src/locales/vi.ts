@@ -60,4 +60,13 @@ export const vi: Strings = {
   switchToNormal: "Chuyển sang chế độ xem thường",
   setAutoOpenName: "Mở ghi chú trong Related Carousel",
   setAutoOpenDesc: "Khi bật (mặc định), các ghi chú bạn mở từ trình duyệt tệp, tìm kiếm, liên kết hoặc trình chuyển nhanh, và các ghi chú đang mở khi khởi động, được hiển thị dưới dạng dãy bắt đầu từ ghi chú đó. Để đưa một thẻ về chế độ xem thường, dùng biểu tượng trang ở góc trên bên phải của dãy hoặc biểu tượng trên thanh bên. Ghi chú mới tạo mở ở chế độ xem thường.",
+  loadingBodies: "Đang đọc nội dung của mọi ghi chú (chỉ lần đầu)…",
+  hintText: "Có ít ghi chú liên quan đến ghi chú này. Bật từ nội dung có thể tìm ra những ghi chú có nội dung gần giống, kể cả khi không có liên kết hay thẻ.",
+  hintCaution: (n: number, setting: string) => `Lưu ý: lần tính đầu tiên sau khi bật sẽ đọc toàn bộ ${n} ghi chú, có thể mất vài giây trong kho lớn hoặc trên điện thoại. Các từ được giữ trong bộ nhớ, và thứ tự của mọi dãy sẽ thay đổi. Để hoàn tác, đặt “${setting}” về 0 trong cài đặt.`,
+  hintEnable: "Bật từ nội dung",
+  hintDismiss: "Không hiện lại",
+  noticeBodyOn: (pct: number, setting: string) => `Related Carousel: đã bật từ nội dung (${pct}%). Lần tính đầu tiên sẽ đọc mọi ghi chú. Để tắt, đặt “${setting}” về 0 trong cài đặt.`,
+  noticeHintOff: (setting: string) => `Related Carousel: đã ẩn gợi ý. Bật “${setting}” trong cài đặt để xem lại.`,
+  setBodyHintName: "Gợi ý từ nội dung",
+  setBodyHintDesc: (n: number) => `Khi từ nội dung đang tắt và có ít hơn ${n} ghi chú liên quan, gợi ý bật chúng ở phía trên dãy, kèm theo chi phí của việc đó.`,
 };

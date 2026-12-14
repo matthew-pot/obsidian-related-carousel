@@ -60,4 +60,13 @@ export const it: Strings = {
   switchToNormal: "Passa alla vista normale",
   setAutoOpenName: "Apri le note in Related Carousel",
   setAutoOpenDesc: "Se attivo (predefinito), le note aperte dall’esplora file, dalla ricerca, dai link o dal selettore rapido, e quelle aperte all’avvio, vengono mostrate come sequenza a partire da quella nota. Per tornare alla vista normale in una scheda, usa l’icona della pagina in alto a destra della sequenza o l’icona della barra laterale. Le note appena create si aprono nella vista normale.",
+  loadingBodies: "Lettura del testo di tutte le note (solo la prima volta)…",
+  hintText: "Poche note sono correlate a questa. Attivare le parole del testo può trovare note dal contenuto simile anche senza link o tag.",
+  hintCaution: (n: number, setting: string) => `Attenzione: il primo calcolo dopo l’attivazione legge tutte le ${n} note, il che può richiedere alcuni secondi in un vault grande o su dispositivi mobili. Le loro parole restano in memoria e l’ordine di ogni sequenza cambia. Per annullare, riporta «${setting}» a 0 nelle impostazioni.`,
+  hintEnable: "Attiva le parole del testo",
+  hintDismiss: "Non mostrare più",
+  noticeBodyOn: (pct: number, setting: string) => `Related Carousel: parole del testo attivate (${pct}%). Il primo calcolo legge tutte le note. Per disattivarle, porta «${setting}» a 0 nelle impostazioni.`,
+  noticeHintOff: (setting: string) => `Related Carousel: il suggerimento è nascosto. Attiva «${setting}» nelle impostazioni per rivederlo.`,
+  setBodyHintName: "Suggerisci le parole del testo",
+  setBodyHintDesc: (n: number) => `Quando le parole del testo sono disattivate e meno di ${n} note sono correlate, suggerisce di attivarle sopra la sequenza, insieme a ciò che comporta.`,
 };

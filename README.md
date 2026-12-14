@@ -71,6 +71,7 @@ None of the commands have default hotkeys.
 | Link weight | 50% | How much links count against tags in relevance; 100% uses only links, 0% only tags. Splits what the word weights leave |
 | Title word weight | 20% | Share of each step taken through words of titles and aliases (0–50%); 0 turns title words off |
 | Body word weight | 0% | Share of each step taken through keywords of note text (0–50%); 0 reads no files |
+| Suggest body words | On | When body words are off and fewer than 5 notes are related, suggest turning them on above the carousel, with what it costs |
 | Tag cutoff | 10% | Ignore tags on more than this share of notes. Tags on no more notes than the related notes limit are always kept |
 | Hub section limit | 10 | The most hubs shown left of the starting note; 0 turns the hub section off |
 | Count embeds as links | On | Treat `![[note]]` as a link |

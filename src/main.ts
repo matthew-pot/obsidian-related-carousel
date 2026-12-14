@@ -3,7 +3,7 @@ import { AutoOpen } from "./autoopen";
 import { BodyIndex } from "./bodyindex";
 import { ReelCache } from "./collect";
 import { t } from "./i18n";
-import { DEFAULT_SETTINGS, ReelSettingTab, mergeSettings, type ReelSettings } from "./settings";
+import { BODY_HINT_WEIGHT, DEFAULT_SETTINGS, ReelSettingTab, mergeSettings, type ReelSettings } from "./settings";
 import { ICON, ReelView, VIEW_TYPE } from "./view";
 
 export default class RelatedReel extends Plugin {
@@ -110,6 +110,29 @@ export default class RelatedReel extends Plugin {
     return this.app.workspace.getLeavesOfType(VIEW_TYPE)
       .map((leaf: WorkspaceLeaf) => leaf.view)
       .filter((v): v is ReelView => v instanceof ReelView);
+  }
+
+  /** Shows or hides the body word hint in open carousels after the settings it depends on change. */
+  refreshHints(): void {
+    for (const view of this.views()) view.updateHint();
+  }
+
+  /** The "turn on" button of the hint: sets the body word weight and rebuilds open carousels. */
+  async enableBodyWords(): Promise<void> {
+    if (this.settings.bodyWeightPercent > 0) return;
+    this.settings.bodyWeightPercent = BODY_HINT_WEIGHT;
+    await this.saveSettings();
+    new Notice(t("noticeBodyOn", BODY_HINT_WEIGHT, t("setBodyWeightName")), 10000);
+    this.refreshHints();
+    this.scheduleRebuild();
+  }
+
+  /** The "don't show again" button of the hint. */
+  async dismissBodyHint(): Promise<void> {
+    this.settings.bodyHint = false;
+    await this.saveSettings();
+    new Notice(t("noticeHintOff", t("setBodyHintName")), 8000);
+    this.refreshHints();
   }
 
   override onunload(): void {
