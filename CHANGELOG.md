@@ -2,6 +2,10 @@
 
 [日本語](CHANGELOG.ja.md)
 
+## 0.5.1
+
+- `instanceOf()`, deprecated in Obsidian 1.16, is only used with earlier versions, where pop-out windows need it. Nothing changes in how the carousel works.
+
 ## 0.5.0
 
 - **Hint for body words.** When body words are off and fewer than 5 notes are related to the starting note, a hint above the carousel suggests turning them on. The hint always says what that costs: the first carousel reads every note (with the number of notes in the vault), which can take a few seconds in a large vault or on mobile, the words are kept in memory, and the order of every carousel changes; and it says how to undo it. **Turn on body words** sets **Body word weight** to 20%; **Don't show again** hides the hint. New setting **Suggest body words** (on by default) brings it back.

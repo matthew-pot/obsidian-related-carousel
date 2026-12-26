@@ -62,11 +62,23 @@ function errorMessage(e: unknown): string {
   return e instanceof Error ? e.message : String(e);
 }
 
+/**
+ * True for an HTML element of any window. Since Obsidian 1.16, `instanceof` matches the elements of pop-out windows
+ * too. Before, each pop-out window had its own HTMLElement class, which only Obsidian's instanceOf() (now deprecated)
+ * saw through.
+ */
+function isHTMLElement(target: EventTarget | null | undefined): target is HTMLElement {
+  if (!target) return false;
+  if (target instanceof HTMLElement) return true;
+  const old = target as unknown as { instanceOf?: (type: unknown) => boolean };
+  return typeof old.instanceOf === "function" && old.instanceOf(HTMLElement);
+}
+
 /** Whether `el` or an ancestor up to `stop` can scroll horizontally in `dir` (+1: towards the end, -1: towards the start). */
 function canScrollX(el: EventTarget | null, stop: HTMLElement, dir: number): boolean {
   let node = el instanceof Element ? el : null;
   while (node && node !== stop) {
-    if (node.instanceOf(HTMLElement) && node.scrollWidth > node.clientWidth + 1) {
+    if (isHTMLElement(node) && node.scrollWidth > node.clientWidth + 1) {
       const ox = getComputedStyle(node).overflowX;
       if (ox === "auto" || ox === "scroll") {
         if (dir > 0 && node.scrollLeft + node.clientWidth < node.scrollWidth - 1) return true;
@@ -99,7 +111,7 @@ function relationClass(e: ReelEntry): "both" | "link" | "tag" | "indirect" {
 }
 
 function isTextInput(el: EventTarget | null): boolean {
-  return el instanceof Node && el.instanceOf(HTMLElement) && (el.isContentEditable || el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.tagName === "SELECT");
+  return isHTMLElement(el) && (el.isContentEditable || el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.tagName === "SELECT");
 }
 
 export class ReelView extends ItemView {
@@ -270,7 +282,7 @@ export class ReelView extends ItemView {
     if (view.height === 0) return; // hidden tab
     let coverTop = Infinity;
     const bar = this.contentEl.doc.querySelector(".mobile-navbar");
-    if (bar?.instanceOf(HTMLElement)) {
+    if (isHTMLElement(bar)) {
       const r = bar.getBoundingClientRect();
       const cs = getComputedStyle(bar);
       const shown = r.height > 0 && cs.display !== "none" && cs.visibility !== "hidden" && Number(cs.opacity) > 0.05;
@@ -835,7 +847,7 @@ export class ReelView extends ItemView {
     const el = e.target;
     if (!(el instanceof Element)) return;
     const a = el.closest("a.internal-link");
-    if (!a?.instanceOf(HTMLElement)) return;
+    if (!isHTMLElement(a)) return;
     this.app.workspace.trigger("hover-link", {
       event: e,
       source: VIEW_TYPE,
